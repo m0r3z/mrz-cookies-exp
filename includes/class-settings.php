@@ -127,7 +127,7 @@ final class Settings {
 		add_settings_field( 'mrzco_privacy_page', __( 'Privacy policy page', 'mrz-cookies-exp' ), array( $this, 'field_privacy_page' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_privacy_page' ) );
 		add_settings_field( 'mrzco_button_bg', __( 'Button background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg' ) );
 		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color' ) );
-		add_settings_field( 'mrzco_revision', __( 'Configuration version', 'mrz-cookies-exp' ), array( $this, 'field_revision' ), self::PAGE, 'mrzco_banner' );
+		add_settings_field( 'mrzco_reconsent', __( 'Visitor consent', 'mrz-cookies-exp' ), array( $this, 'field_reconsent' ), self::PAGE, 'mrzco_banner' );
 	}
 
 	/**
@@ -381,14 +381,12 @@ final class Settings {
 		<?php
 	}
 
-	public function field_revision() {
+	public function field_reconsent() {
 		?>
-		<p><strong><?php echo esc_html( (string) self::get()['revision'] ); ?></strong></p>
-		<p class="description"><?php esc_html_e( 'If the site uses a page cache, clear it after saving so that visitors get the new settings.', 'mrz-cookies-exp' ); ?></p>
 		<p>
 			<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::RECONSENT_ACTION ), self::RECONSENT_ACTION ) ); ?>"><?php esc_html_e( 'Ask all visitors for consent again', 'mrz-cookies-exp' ); ?></a>
 		</p>
-		<p class="description"><?php esc_html_e( 'Creates a new configuration version: the banner shows again for every visitor. The list of services changing does the same automatically.', 'mrz-cookies-exp' ); ?></p>
+		<p class="description"><?php esc_html_e( 'The banner shows again for every visitor. Changing the list of services does the same automatically. If the site uses a page cache, clear it afterwards.', 'mrz-cookies-exp' ); ?></p>
 		<?php
 	}
 }

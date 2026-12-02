@@ -166,7 +166,6 @@ msgid "Button text color"
 msgstr "Couleur du texte des boutons"
 
 #: includes/class-consent-log.php:244
-#: includes/class-settings.php:130
 msgid "Configuration version"
 msgstr "Version de la configuration"
 
@@ -206,10 +205,6 @@ msgstr "Transmis au dataLayer sous le nom mrzco_mode. Utilisez la variante corre
 #: includes/class-settings.php:370
 msgid "WordPress privacy policy page"
 msgstr "Page de confidentialité de WordPress"
-
-#: includes/class-settings.php:387
-msgid "If the site uses a page cache, clear it after saving so that visitors get the new settings."
-msgstr "Si le site utilise un cache de pages, videz-le après l’enregistrement pour que les visiteurs reçoivent les nouveaux réglages."
 
 #. translators: %s: plugin name.
 #: includes/class-detector.php:72
@@ -399,10 +394,14 @@ msgstr "Cookies"
 msgid "New configuration version: the banner will show again for every visitor. Clear the page cache if the site uses one."
 msgstr "Nouvelle version de la configuration : le bandeau va réapparaître chez chaque visiteur. Videz le cache de pages si le site en utilise un."
 
-#: includes/class-settings.php:389
+#: includes/class-settings.php:387
 msgid "Ask all visitors for consent again"
 msgstr "Redemander le consentement à tous"
 
-#: includes/class-settings.php:391
-msgid "Creates a new configuration version: the banner shows again for every visitor. The list of services changing does the same automatically."
-msgstr "Crée une nouvelle version de la configuration : le bandeau réapparaît chez chaque visiteur. Un changement dans la liste des services fait la même chose automatiquement."
+#: includes/class-settings.php:130
+msgid "Visitor consent"
+msgstr "Consentement des visiteurs"
+
+#: includes/class-settings.php:389
+msgid "The banner shows again for every visitor. Changing the list of services does the same automatically. If the site uses a page cache, clear it afterwards."
+msgstr "Le bandeau réapparaît chez chaque visiteur. Changer la liste des services fait la même chose automatiquement. Si le site utilise un cache de pages, videz-le ensuite."
