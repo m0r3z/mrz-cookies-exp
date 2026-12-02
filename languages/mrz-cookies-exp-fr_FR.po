@@ -1,0 +1,42 @@
+# Copyright (C) 2026 Morez.co
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MRZ Cookies Exp 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mrz-cookies-exp\n"
+"Last-Translator: Morez.co\n"
+"Language-Team: French\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02T09:10:01+00:00\n"
+"PO-Revision-Date: 2026-12-02 09:10+0000\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mrz-cookies-exp\n"
+
+#. Plugin Name of the plugin
+#: mrz-cookies-exp.php
+msgid "MRZ Cookies Exp"
+msgstr "MRZ Cookies Exp"
+
+#. Plugin URI of the plugin
+#: mrz-cookies-exp.php
+msgid "https://github.com/m0r3z/mrz-cookies-exp"
+msgstr "https://github.com/m0r3z/mrz-cookies-exp"
+
+#. Description of the plugin
+#: mrz-cookies-exp.php
+msgid "Lightweight cookie consent banner with Google Consent Mode v2 and Google Tag Manager."
+msgstr "Bandeau de consentement cookies léger, avec Google Consent Mode v2 et Google Tag Manager."
+
+#. Author of the plugin
+#: mrz-cookies-exp.php
+msgid "Morez.co"
+msgstr "Morez.co"
+
+#. Author URI of the plugin
+#: mrz-cookies-exp.php
+msgid "https://morez.co"
+msgstr "https://morez.co"

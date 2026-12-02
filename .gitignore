@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+*.swp
+*.swo
+node_modules/
+/vendor/
+.idea/
+.vscode/
+CLAUDE.md
+!/assets/vendor/
+PLAN.md
