@@ -1,0 +1,248 @@
+<?php
+/**
+ * Réglages : option unique, page sous Réglages.
+ */
+
+namespace Mrzco;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class Settings {
+
+	const OPTION = 'mrzco_settings';
+	const PAGE   = 'mrz-cookies-exp';
+
+	/**
+	 * Valeurs par défaut. `revision` est la version de la configuration :
+	 * elle change quand la liste des services change, et le bandeau
+	 * réapparaît alors pour tous les visiteurs.
+	 *
+	 * @return array
+	 */
+	public static function defaults() {
+		return array(
+			'gtm_id'       => '',
+			'services'     => array(),
+			'consent_mode' => 'basic',
+			'privacy_page' => 0,
+			'button_bg'    => '',
+			'button_color' => '',
+			'revision'     => 1,
+		);
+	}
+
+	/**
+	 * Réglages enregistrés, complétés par les valeurs par défaut.
+	 *
+	 * @return array
+	 */
+	public static function get() {
+		$saved = get_option( self::OPTION, array() );
+
+		return wp_parse_args( is_array( $saved ) ? $saved : array(), self::defaults() );
+	}
+
+	/**
+	 * URL de la politique de confidentialité : page choisie, sinon celle de WordPress.
+	 *
+	 * @return string URL, vide si aucune page publiée.
+	 */
+	public static function privacy_url() {
+		$page_id = (int) self::get()['privacy_page'];
+
+		if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
+			return (string) get_permalink( $page_id );
+		}
+
+		return get_privacy_policy_url();
+	}
+
+	public function register() {
+		add_action( 'admin_init', array( $this, 'register_setting' ) );
+		add_action( 'admin_menu', array( $this, 'add_page' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'plugin_action_links_' . MRZCO_BASENAME, array( $this, 'action_links' ) );
+	}
+
+	public function register_setting() {
+		register_setting(
+			'mrzco',
+			self::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize' ),
+				'default'           => self::defaults(),
+				'show_in_rest'      => false,
+			)
+		);
+
+		add_settings_section( 'mrzco_tracking', __( 'Tracking', 'mrz-cookies-exp' ), '__return_null', self::PAGE );
+		add_settings_section( 'mrzco_banner', __( 'Banner', 'mrz-cookies-exp' ), '__return_null', self::PAGE );
+
+		add_settings_field( 'mrzco_gtm_id', __( 'Google Tag Manager container ID', 'mrz-cookies-exp' ), array( $this, 'field_gtm_id' ), self::PAGE, 'mrzco_tracking', array( 'label_for' => 'mrzco_gtm_id' ) );
+		add_settings_field( 'mrzco_services', __( 'Services used on the site', 'mrz-cookies-exp' ), array( $this, 'field_services' ), self::PAGE, 'mrzco_tracking' );
+		add_settings_field( 'mrzco_consent_mode', __( 'Consent Mode', 'mrz-cookies-exp' ), array( $this, 'field_consent_mode' ), self::PAGE, 'mrzco_tracking' );
+		add_settings_field( 'mrzco_privacy_page', __( 'Privacy policy page', 'mrz-cookies-exp' ), array( $this, 'field_privacy_page' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_privacy_page' ) );
+		add_settings_field( 'mrzco_button_bg', __( 'Button background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg' ) );
+		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color' ) );
+		add_settings_field( 'mrzco_revision', __( 'Configuration version', 'mrz-cookies-exp' ), array( $this, 'field_revision' ), self::PAGE, 'mrzco_banner' );
+	}
+
+	/**
+	 * Nettoie les réglages envoyés. La version est calculée à partir des
+	 * réglages déjà enregistrés, jamais lue dans le formulaire.
+	 *
+	 * @param mixed $input Valeurs du formulaire.
+	 * @return array
+	 */
+	public function sanitize( $input ) {
+		$input = is_array( $input ) ? $input : array();
+		$old   = self::get();
+		$clean = self::defaults();
+
+		$gtm_id = isset( $input['gtm_id'] ) ? strtoupper( trim( sanitize_text_field( $input['gtm_id'] ) ) ) : '';
+		if ( '' === $gtm_id || preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $gtm_id ) ) {
+			$clean['gtm_id'] = $gtm_id;
+		} else {
+			$clean['gtm_id'] = $old['gtm_id'];
+			add_settings_error( self::OPTION, 'mrzco_gtm_id', __( 'The Google Tag Manager ID must look like GTM-XXXXXXX. The previous value was kept.', 'mrz-cookies-exp' ) );
+		}
+
+		$services = isset( $input['services'] ) && is_array( $input['services'] ) ? array_map( 'sanitize_key', $input['services'] ) : array();
+		$services = array_values( array_intersect( array_keys( Services::all() ), $services ) );
+
+		$clean['services']     = $services;
+		$clean['consent_mode'] = ( isset( $input['consent_mode'] ) && 'advanced' === $input['consent_mode'] ) ? 'advanced' : 'basic';
+		$clean['privacy_page'] = isset( $input['privacy_page'] ) ? absint( $input['privacy_page'] ) : 0;
+
+		foreach ( array( 'button_bg', 'button_color' ) as $key ) {
+			$color         = isset( $input[ $key ] ) ? sanitize_hex_color( $input[ $key ] ) : '';
+			$clean[ $key ] = $color ? $color : '';
+		}
+
+		$old_services = $old['services'];
+		sort( $old_services );
+		$new_services = $services;
+		sort( $new_services );
+
+		$clean['revision'] = max( 1, (int) $old['revision'] ) + ( $old_services === $new_services ? 0 : 1 );
+
+		return $clean;
+	}
+
+	public function add_page() {
+		add_options_page(
+			__( 'MRZ Cookies', 'mrz-cookies-exp' ),
+			__( 'MRZ Cookies', 'mrz-cookies-exp' ),
+			'manage_options',
+			self::PAGE,
+			array( $this, 'render_page' )
+		);
+	}
+
+	public function enqueue( $hook_suffix ) {
+		if ( 'settings_page_' . self::PAGE !== $hook_suffix ) {
+			return;
+		}
+
+		wp_enqueue_style( 'wp-color-picker' );
+		wp_enqueue_script( 'mrz-cookies-exp-admin', MRZCO_URL . 'admin/js/admin.js', array( 'wp-color-picker' ), MRZCO_VERSION, true );
+	}
+
+	public function action_links( $links ) {
+		$url = admin_url( 'options-general.php?page=' . self::PAGE );
+
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'mrz-cookies-exp' ) . '</a>' );
+
+		return $links;
+	}
+
+	public function render_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		?>
+		<div class="wrap">
+			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<form action="options.php" method="post">
+				<?php
+				settings_fields( 'mrzco' );
+				do_settings_sections( self::PAGE );
+				submit_button();
+				?>
+			</form>
+		</div>
+		<?php
+	}
+
+	public function field_gtm_id() {
+		$value = self::get()['gtm_id'];
+		?>
+		<input type="text" id="mrzco_gtm_id" name="<?php echo esc_attr( self::OPTION ); ?>[gtm_id]" value="<?php echo esc_attr( $value ); ?>" class="regular-text" placeholder="GTM-XXXXXXX" />
+		<p class="description"><?php esc_html_e( 'The plugin loads the container right after the default consent state. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_services() {
+		$enabled = self::get()['services'];
+		?>
+		<fieldset>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Services used on the site', 'mrz-cookies-exp' ); ?></legend>
+			<?php foreach ( Services::all() as $service_id => $service ) : ?>
+				<label>
+					<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[services][]" value="<?php echo esc_attr( $service_id ); ?>" <?php checked( in_array( $service_id, $enabled, true ) ); ?> />
+					<?php echo esc_html( $service['label'] ); ?>
+				</label><br />
+			<?php endforeach; ?>
+		</fieldset>
+		<p class="description"><?php esc_html_e( 'A category without any checked service is not shown in the banner. Changing this list asks every visitor for consent again.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_consent_mode() {
+		$value = self::get()['consent_mode'];
+		?>
+		<fieldset>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Consent Mode', 'mrz-cookies-exp' ); ?></legend>
+			<label>
+				<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[consent_mode]" value="basic" <?php checked( 'basic', $value ); ?> />
+				<?php esc_html_e( 'Basic: no Google tag fires when the visitor refuses.', 'mrz-cookies-exp' ); ?>
+			</label><br />
+			<label>
+				<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[consent_mode]" value="advanced" <?php checked( 'advanced', $value ); ?> />
+				<?php esc_html_e( 'Advanced: Google tags send cookieless pings when the visitor refuses (conversion modeling).', 'mrz-cookies-exp' ); ?>
+			</label>
+		</fieldset>
+		<p class="description"><?php esc_html_e( 'Pushed to the data layer as mrzco_mode. Use the matching variant of the Google Tag Manager container.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_privacy_page() {
+		wp_dropdown_pages(
+			array(
+				'id'                => 'mrzco_privacy_page',
+				'name'              => esc_attr( self::OPTION ) . '[privacy_page]',
+				'selected'          => (int) self::get()['privacy_page'],
+				'show_option_none'  => esc_html__( 'WordPress privacy policy page', 'mrz-cookies-exp' ),
+				'option_none_value' => '0',
+			)
+		);
+	}
+
+	public function field_color( $args ) {
+		$key   = $args['key'];
+		$value = self::get()[ $key ];
+		?>
+		<input type="text" id="mrzco_<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $value ); ?>" class="mrzco-color" />
+		<?php
+	}
+
+	public function field_revision() {
+		?>
+		<p><strong><?php echo esc_html( (string) self::get()['revision'] ); ?></strong></p>
+		<p class="description"><?php esc_html_e( 'If the site uses a page cache, clear it after saving so that visitors get the new settings.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+}

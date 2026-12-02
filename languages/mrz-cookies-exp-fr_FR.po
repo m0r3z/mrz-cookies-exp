@@ -1,5 +1,3 @@
-# Copyright (C) 2026 Morez.co
-# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: MRZ Cookies Exp 0.1.0\n"
@@ -40,3 +38,172 @@ msgstr "Morez.co"
 #: mrz-cookies-exp.php
 msgid "https://morez.co"
 msgstr "https://morez.co"
+
+#: includes/class-frontend.php:156
+msgid "Choose for each purpose whether you accept cookies. Your choice is kept for 6 months, and you can change it at any time."
+msgstr "Choisissez pour chaque finalité si vous acceptez les cookies. Votre choix est conservé 6 mois, et vous pouvez le modifier à tout moment."
+
+#: includes/class-frontend.php:159
+msgid "Strictly necessary cookies"
+msgstr "Cookies strictement nécessaires"
+
+#: includes/class-frontend.php:160
+msgid "These cookies are needed for the site to work: your cookie choices, security, and the cart on a shop. They cannot be disabled."
+msgstr "Ces cookies sont indispensables au fonctionnement du site : vos choix en matière de cookies, la sécurité, et le panier d’une boutique. Ils ne peuvent pas être désactivés."
+
+#: includes/class-frontend.php:192
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+#: includes/class-frontend.php:201
+msgid "Your choice regarding cookies"
+msgstr "Vos choix en matière de cookies"
+
+#. translators: %s: list of purposes, e.g. "audience measurement and advertising".
+#: includes/class-frontend.php:205
+#, php-format
+msgid "With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time."
+msgstr "Avec votre accord, nous utilisons des cookies pour %s. Vous pouvez les accepter, les refuser ou choisir par finalité, et changer d’avis à tout moment."
+
+#: includes/class-frontend.php:209
+#: includes/class-frontend.php:217
+msgid "Accept all"
+msgstr "Tout accepter"
+
+#: includes/class-frontend.php:210
+#: includes/class-frontend.php:218
+msgid "Reject all"
+msgstr "Tout refuser"
+
+#: includes/class-frontend.php:211
+msgid "Customize"
+msgstr "Personnaliser"
+
+#: includes/class-frontend.php:212
+msgid "Continue without accepting"
+msgstr "Continuer sans accepter"
+
+#: includes/class-frontend.php:216
+msgid "Cookie preferences"
+msgstr "Préférences de cookies"
+
+#: includes/class-frontend.php:219
+msgid "Save my choices"
+msgstr "Enregistrer mes choix"
+
+#: includes/class-frontend.php:220
+msgid "Close"
+msgstr "Fermer"
+
+#: includes/class-frontend.php:240
+msgid "Cookie settings"
+msgstr "Gérer les cookies"
+
+#: includes/class-services.php:73
+msgid "Audience measurement"
+msgstr "Mesure d’audience"
+
+#: includes/class-services.php:74
+msgctxt "purpose inside a sentence"
+msgid "audience measurement"
+msgstr "la mesure d’audience"
+
+#. translators: %s: list of services, e.g. "Google Analytics 4".
+#: includes/class-services.php:76
+#, php-format
+msgid "These cookies help us measure the audience of the site and improve it. Services: %s."
+msgstr "Ces cookies nous permettent de mesurer l’audience du site et de l’améliorer. Services : %s."
+
+#: includes/class-services.php:79
+msgid "Advertising"
+msgstr "Publicité"
+
+#: includes/class-services.php:80
+msgctxt "purpose inside a sentence"
+msgid "advertising"
+msgstr "la publicité"
+
+#. translators: %s: list of services, e.g. "Google Ads and Meta Pixel".
+#: includes/class-services.php:82
+#, php-format
+msgid "These cookies help us measure the performance of our ads and show you relevant ads on other sites. Services: %s."
+msgstr "Ces cookies nous permettent de mesurer l’efficacité de nos publicités et de vous en montrer de pertinentes sur d’autres sites. Services : %s."
+
+#: includes/class-settings.php:81
+msgid "Tracking"
+msgstr "Suivi"
+
+#: includes/class-settings.php:82
+msgid "Banner"
+msgstr "Bandeau"
+
+#: includes/class-settings.php:84
+msgid "Google Tag Manager container ID"
+msgstr "ID du conteneur Google Tag Manager"
+
+#: includes/class-settings.php:85
+#: includes/class-settings.php:192
+msgid "Services used on the site"
+msgstr "Services utilisés sur le site"
+
+#: includes/class-settings.php:86
+#: includes/class-settings.php:208
+msgid "Consent Mode"
+msgstr "Consent Mode"
+
+#: includes/class-settings.php:87
+msgid "Privacy policy page"
+msgstr "Page de politique de confidentialité"
+
+#: includes/class-settings.php:88
+msgid "Button background color"
+msgstr "Couleur de fond des boutons"
+
+#: includes/class-settings.php:89
+msgid "Button text color"
+msgstr "Couleur du texte des boutons"
+
+#: includes/class-settings.php:90
+msgid "Configuration version"
+msgstr "Version de la configuration"
+
+#: includes/class-settings.php:110
+msgid "The Google Tag Manager ID must look like GTM-XXXXXXX. The previous value was kept."
+msgstr "L’ID Google Tag Manager doit être de la forme GTM-XXXXXXX. L’ancienne valeur a été conservée."
+
+#: includes/class-settings.php:137
+#: includes/class-settings.php:138
+msgid "MRZ Cookies"
+msgstr "MRZ Cookies"
+
+#: includes/class-settings.php:157
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-settings.php:184
+msgid "The plugin loads the container right after the default consent state. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site."
+msgstr "Le plugin charge le conteneur juste après l’état de consentement par défaut. Retirez du site tout autre code Google Tag Manager, Google Analytics ou pixel Meta."
+
+#: includes/class-settings.php:200
+msgid "A category without any checked service is not shown in the banner. Changing this list asks every visitor for consent again."
+msgstr "Une catégorie sans service coché n’apparaît pas dans le bandeau. Modifier cette liste redemande le consentement à tous les visiteurs."
+
+#: includes/class-settings.php:211
+msgid "Basic: no Google tag fires when the visitor refuses."
+msgstr "Base : aucune balise Google ne se déclenche quand le visiteur refuse."
+
+#: includes/class-settings.php:215
+msgid "Advanced: Google tags send cookieless pings when the visitor refuses (conversion modeling)."
+msgstr "Avancé : les balises Google envoient des pings sans cookie quand le visiteur refuse (modélisation des conversions)."
+
+#: includes/class-settings.php:218
+msgid "Pushed to the data layer as mrzco_mode. Use the matching variant of the Google Tag Manager container."
+msgstr "Transmis au dataLayer sous le nom mrzco_mode. Utilisez la variante correspondante du conteneur Google Tag Manager."
+
+#: includes/class-settings.php:228
+msgid "WordPress privacy policy page"
+msgstr "Page de confidentialité de WordPress"
+
+#: includes/class-settings.php:245
+msgid "If the site uses a page cache, clear it after saving so that visitors get the new settings."
+msgstr "Si le site utilise un cache de pages, videz-le après l’enregistrement pour que les visiteurs reçoivent les nouveaux réglages."

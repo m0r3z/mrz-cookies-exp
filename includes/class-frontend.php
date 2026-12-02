@@ -1,0 +1,264 @@
+<?php
+/**
+ * Front : Consent Mode, Google Tag Manager, bandeau et lien de gestion.
+ *
+ * Rien ne dépend du cookie côté PHP : les pages sont servies en cache,
+ * tout se décide dans le navigateur.
+ */
+
+namespace Mrzco;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class Frontend {
+
+	const COOKIE = 'mrzco_consent';
+
+	public function register() {
+		// Priorité 1 : le Consent Mode doit précéder GTM et tout autre tag.
+		add_action( 'wp_head', array( $this, 'print_head' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_shortcode( 'mrzco_manage', array( $this, 'shortcode_manage' ) );
+		add_filter( 'rocket_delay_js_exclusions', array( $this, 'rocket_delay_js_exclusions' ) );
+	}
+
+	/**
+	 * Catégories facultatives actives sur le site.
+	 *
+	 * @return array
+	 */
+	private function active_categories() {
+		return Services::active_categories( Settings::get()['services'] );
+	}
+
+	/**
+	 * État par défaut du Consent Mode, rattrapage immédiat si un choix valide
+	 * est déjà enregistré, puis snippet GTM.
+	 */
+	public function print_head() {
+		$settings = Settings::get();
+
+		$consent_mode = <<<'JS'
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push( arguments ); }
+gtag( 'consent', 'default', {
+	ad_storage: 'denied',
+	ad_user_data: 'denied',
+	ad_personalization: 'denied',
+	analytics_storage: 'denied',
+	functionality_storage: 'granted',
+	security_storage: 'granted',
+	wait_for_update: 500
+} );
+gtag( 'set', 'ads_data_redaction', true );
+( function () {
+	var state = { mrzco_mode: __MODE__, mrzco_analytics: false, mrzco_ads: false };
+	var match = document.cookie.match( /(?:^|;\s*)__COOKIE__=([^;]*)/ );
+	if ( match ) {
+		try {
+			var cookie = JSON.parse( decodeURIComponent( match[1] ) );
+			if ( cookie && cookie.revision === __REVISION__ && Array.isArray( cookie.categories ) ) {
+				state.mrzco_analytics = cookie.categories.indexOf( 'analytics' ) > -1;
+				state.mrzco_ads = cookie.categories.indexOf( 'ads' ) > -1;
+				gtag( 'consent', 'update', {
+					analytics_storage: state.mrzco_analytics ? 'granted' : 'denied',
+					ad_storage: state.mrzco_ads ? 'granted' : 'denied',
+					ad_user_data: state.mrzco_ads ? 'granted' : 'denied',
+					ad_personalization: state.mrzco_ads ? 'granted' : 'denied'
+				} );
+			}
+		} catch ( e ) {}
+	}
+	dataLayer.push( state );
+} )();
+JS;
+
+		$consent_mode = str_replace(
+			array( '__MODE__', '__COOKIE__', '__REVISION__' ),
+			array( wp_json_encode( $settings['consent_mode'] ), self::COOKIE, (string) (int) $settings['revision'] ),
+			$consent_mode
+		);
+
+		wp_print_inline_script_tag(
+			$consent_mode,
+			array(
+				'id'         => 'mrzco-consent-mode',
+				'data-mrzco' => 'consent-mode',
+			)
+		);
+
+		if ( '' === $settings['gtm_id'] ) {
+			return;
+		}
+
+		// Snippet officiel de Google Tag Manager. Pas de <noscript> : sans
+		// JavaScript, aucun consentement ne peut être recueilli.
+		$gtm = "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer'," . wp_json_encode( $settings['gtm_id'] ) . ');';
+
+		wp_print_inline_script_tag(
+			$gtm,
+			array(
+				'id'         => 'mrzco-gtm',
+				'data-mrzco' => 'gtm',
+			)
+		);
+	}
+
+	public function enqueue() {
+		$categories = $this->active_categories();
+
+		// Sans catégorie facultative, il n'y a rien à demander.
+		if ( empty( $categories ) ) {
+			return;
+		}
+
+		$settings = Settings::get();
+
+		wp_enqueue_style( 'mrz-cookies-exp-cookieconsent', MRZCO_URL . 'assets/vendor/cookieconsent/cookieconsent.css', array(), '3.3.0' );
+		wp_enqueue_style( 'mrz-cookies-exp', MRZCO_URL . 'public/css/public.css', array( 'mrz-cookies-exp-cookieconsent' ), MRZCO_VERSION );
+
+		$colors = array();
+		if ( $settings['button_bg'] ) {
+			$colors[] = '--mrzco-button-bg:' . $settings['button_bg'];
+		}
+		if ( $settings['button_color'] ) {
+			$colors[] = '--mrzco-button-color:' . $settings['button_color'];
+		}
+		if ( $colors ) {
+			wp_add_inline_style( 'mrz-cookies-exp', ':root{' . implode( ';', $colors ) . '}' );
+		}
+
+		$script_args = array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		);
+
+		wp_enqueue_script( 'mrz-cookies-exp-cookieconsent', MRZCO_URL . 'assets/vendor/cookieconsent/cookieconsent.umd.js', array(), '3.3.0', $script_args );
+		wp_enqueue_script( 'mrz-cookies-exp', MRZCO_URL . 'public/js/mrz-cookies-exp.js', array( 'mrz-cookies-exp-cookieconsent' ), MRZCO_VERSION, $script_args );
+		wp_add_inline_script( 'mrz-cookies-exp', 'var mrzcoConfig = ' . wp_json_encode( $this->banner_config( $categories, $settings ) ) . ';', 'before' );
+	}
+
+	/**
+	 * Configuration passée au script du bandeau. Les textes sont échappés ici :
+	 * la librairie les insère en HTML.
+	 *
+	 * @param array $categories Catégories actives et leurs services.
+	 * @param array $settings   Réglages.
+	 * @return array
+	 */
+	private function banner_config( $categories, $settings ) {
+		$labels       = Services::categories();
+		$purposes     = array();
+		$sections     = array(
+			array(
+				'description' => esc_html__( 'Choose for each purpose whether you accept cookies. Your choice is kept for 6 months, and you can change it at any time.', 'mrz-cookies-exp' ),
+			),
+			array(
+				'title'          => esc_html__( 'Strictly necessary cookies', 'mrz-cookies-exp' ),
+				'description'    => esc_html__( 'These cookies are needed for the site to work: your cookie choices, security, and the cart on a shop. They cannot be disabled.', 'mrz-cookies-exp' ),
+				'linkedCategory' => 'necessary',
+			),
+		);
+		$config_categories = array(
+			'necessary' => array(
+				'enabled'  => true,
+				'readOnly' => true,
+			),
+		);
+
+		foreach ( $categories as $category => $services ) {
+			$service_labels = wp_list_pluck( $services, 'label' );
+			$cookies        = array();
+
+			foreach ( $services as $service ) {
+				$cookies = array_merge( $cookies, $service['cookies'] );
+			}
+
+			$purposes[] = $labels[ $category ]['purpose'];
+			$sections[] = array(
+				'title'          => esc_html( $labels[ $category ]['title'] ),
+				'description'    => esc_html( sprintf( $labels[ $category ]['description'], wp_sprintf_l( '%l', $service_labels ) ) ),
+				'linkedCategory' => $category,
+			);
+
+			$config_categories[ $category ] = array(
+				'cookies' => $cookies,
+			);
+		}
+
+		$privacy_url = Settings::privacy_url();
+		$footer      = $privacy_url ? '<a href="' . esc_url( $privacy_url ) . '">' . esc_html__( 'Privacy policy', 'mrz-cookies-exp' ) . '</a>' : '';
+
+		return array(
+			'cookieName' => self::COOKIE,
+			'revision'   => (int) $settings['revision'],
+			'categories' => $config_categories,
+			'language'   => strtolower( substr( determine_locale(), 0, 2 ) ),
+			'texts'      => array(
+				'consentModal'     => array(
+					'title'              => esc_html__( 'Your choice regarding cookies', 'mrz-cookies-exp' ),
+					'description'        => esc_html(
+						sprintf(
+							/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
+							__( 'With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time.', 'mrz-cookies-exp' ),
+							wp_sprintf_l( '%l', $purposes )
+						)
+					),
+					'acceptAllBtn'       => esc_html__( 'Accept all', 'mrz-cookies-exp' ),
+					'acceptNecessaryBtn' => esc_html__( 'Reject all', 'mrz-cookies-exp' ),
+					'showPreferencesBtn' => esc_html__( 'Customize', 'mrz-cookies-exp' ),
+					'closeIconLabel'     => esc_html__( 'Continue without accepting', 'mrz-cookies-exp' ),
+					'footer'             => $footer,
+				),
+				'preferencesModal' => array(
+					'title'              => esc_html__( 'Cookie preferences', 'mrz-cookies-exp' ),
+					'acceptAllBtn'       => esc_html__( 'Accept all', 'mrz-cookies-exp' ),
+					'acceptNecessaryBtn' => esc_html__( 'Reject all', 'mrz-cookies-exp' ),
+					'savePreferencesBtn' => esc_html__( 'Save my choices', 'mrz-cookies-exp' ),
+					'closeIconLabel'     => esc_html__( 'Close', 'mrz-cookies-exp' ),
+					'sections'           => $sections,
+				),
+			),
+		);
+	}
+
+	/**
+	 * [mrzco_manage] : bouton qui rouvre les préférences, pour le pied de page.
+	 *
+	 * @param array|string $atts Attributs.
+	 * @return string
+	 */
+	public function shortcode_manage( $atts ) {
+		if ( empty( $this->active_categories() ) ) {
+			return '';
+		}
+
+		$atts = shortcode_atts(
+			array(
+				'label' => __( 'Cookie settings', 'mrz-cookies-exp' ),
+			),
+			$atts,
+			'mrzco_manage'
+		);
+
+		return '<button type="button" class="mrzco-open mrzco-manage">' . esc_html( $atts['label'] ) . '</button>';
+	}
+
+	/**
+	 * WP Rocket : ne jamais retarder nos scripts ni GTM, sinon le Consent Mode
+	 * et le bandeau attendent une interaction du visiteur.
+	 *
+	 * @param array $exclusions Motifs exclus.
+	 * @return array
+	 */
+	public function rocket_delay_js_exclusions( $exclusions ) {
+		$exclusions   = (array) $exclusions;
+		$exclusions[] = 'mrz-cookies-exp';
+		$exclusions[] = 'data-mrzco';
+		$exclusions[] = 'mrzcoConfig';
+
+		return $exclusions;
+	}
+}

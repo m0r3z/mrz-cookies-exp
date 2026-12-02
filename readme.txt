@@ -18,6 +18,26 @@ The banner is built on the open source [cookieconsent](https://github.com/orestb
 
 This plugin is under development.
 
+= Features =
+
+* Non-blocking banner with three buttons of the same weight: reject all, customize, accept all. The close button means "continue without accepting".
+* Preferences by purpose: audience measurement (Google Analytics 4) and advertising (Google Ads, Meta Pixel). A purpose without any service is not shown.
+* Google Consent Mode v2: default state set to denied first thing in the head, updated right away for returning visitors, then on each choice.
+* Google Tag Manager container loaded by the plugin, after the default consent state.
+* `mrzco_update` event and `mrzco_analytics`, `mrzco_ads`, `mrzco_mode` variables in the data layer.
+* Choice kept for 6 months. The banner shows again when the list of services changes.
+* Withdrawal: known cookies (`_ga`, `_gid`, `_gcl_*`, `_fbp`, `_fbc`) are erased and the page reloads.
+* Reopen the preferences with a menu link to `#mrzco`, any element with the `mrzco-open` class, or the `[mrzco_manage]` shortcode.
+* JavaScript API: `window.mrzCookies.has( 'analytics' )`, `window.mrzCookies.onChange( callback )` and the `mrzco:change` event on `document`.
+* Button colors in the settings, or with the `--mrzco-button-bg` and `--mrzco-button-color` CSS variables.
+* Works with page caching: everything is decided in the browser. Scripts are excluded from WP Rocket's "Delay JavaScript execution".
+
+= Privacy / external services =
+
+The plugin itself sets one cookie, `mrzco_consent`, which stores the visitor's choice (a random identifier, the date, the configuration version and the accepted purposes) for 6 months. It collects no telemetry.
+
+When a Google Tag Manager container ID is set, the plugin loads Google Tag Manager from `https://www.googletagmanager.com/gtm.js` on every page. Google Tag Manager is provided by Google: [terms of service](https://marketingplatform.google.com/about/analytics/tag-manager/use-policy/), [privacy policy](https://policies.google.com/privacy). The tags it fires, and the data they send, depend on your container and on the visitor's choice.
+
 = Source code and contributions =
 
 Development happens publicly on GitHub: https://github.com/m0r3z/mrz-cookies-exp
@@ -25,6 +45,10 @@ Development happens publicly on GitHub: https://github.com/m0r3z/mrz-cookies-exp
 == Installation ==
 
 1. Upload the plugin to `/wp-content/plugins/mrz-cookies-exp` and activate it.
+2. Open Settings > MRZ Cookies, enter your Google Tag Manager container ID and check the services used on the site.
+3. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site.
+4. Add a "Cookie settings" link to the footer: a menu link to `#mrzco`, or the `[mrzco_manage]` shortcode.
+5. If the site uses a page cache, clear it after each change of settings.
 
 == Changelog ==
 

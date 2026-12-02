@@ -1,0 +1,135 @@
+/**
+ * MRZ Cookies Exp : bandeau (cookieconsent v3), mise à jour du Consent Mode,
+ * événements pour GTM et les autres scripts, lien de gestion.
+ */
+( function () {
+	'use strict';
+
+	var config = window.mrzcoConfig;
+	var CookieConsent = window.CookieConsent;
+
+	if ( ! config || ! CookieConsent ) {
+		return;
+	}
+
+	// Même forme que le gtag de Google : le Consent Mode exige l'objet arguments.
+	function gtag() {
+		window.dataLayer = window.dataLayer || [];
+		window.dataLayer.push( arguments );
+	}
+
+	function escapeRegExp( value ) {
+		return value.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' );
+	}
+
+	function currentState() {
+		return {
+			analytics: CookieConsent.acceptedCategory( 'analytics' ),
+			ads: CookieConsent.acceptedCategory( 'ads' ),
+		};
+	}
+
+	// Appelé au premier choix et à chaque modification.
+	function onChoice() {
+		var state = currentState();
+
+		gtag( 'consent', 'update', {
+			analytics_storage: state.analytics ? 'granted' : 'denied',
+			ad_storage: state.ads ? 'granted' : 'denied',
+			ad_user_data: state.ads ? 'granted' : 'denied',
+			ad_personalization: state.ads ? 'granted' : 'denied',
+		} );
+
+		window.dataLayer.push( {
+			event: 'mrzco_update',
+			mrzco_analytics: state.analytics,
+			mrzco_ads: state.ads,
+		} );
+
+		document.dispatchEvent( new CustomEvent( 'mrzco:change', { detail: state } ) );
+	}
+
+	// Catégories : cookies à effacer au retrait, puis rechargement de la page
+	// (les scripts déjà chargés ne s'arrêtent pas autrement).
+	var categories = {};
+
+	Object.keys( config.categories ).forEach( function ( name ) {
+		var category = config.categories[ name ];
+		var settings = {
+			enabled: !! category.enabled,
+			readOnly: !! category.readOnly,
+		};
+
+		if ( category.cookies && category.cookies.length ) {
+			settings.autoClear = {
+				cookies: category.cookies.map( function ( cookie ) {
+					return {
+						name: cookie.prefix ? new RegExp( '^' + escapeRegExp( cookie.name ) ) : cookie.name,
+					};
+				} ),
+				reloadPage: true,
+			};
+		}
+
+		categories[ name ] = settings;
+	} );
+
+	var translations = {};
+	translations[ config.language ] = config.texts;
+
+	CookieConsent.run( {
+		revision: config.revision,
+		cookie: {
+			name: config.cookieName,
+			expiresAfterDays: 182,
+			sameSite: 'Lax',
+		},
+		guiOptions: {
+			consentModal: {
+				layout: 'box',
+				position: 'bottom left',
+				equalWeightButtons: true,
+				flipButtons: false,
+			},
+			preferencesModal: {
+				layout: 'box',
+				equalWeightButtons: true,
+				flipButtons: false,
+			},
+		},
+		categories: categories,
+		language: {
+			default: config.language,
+			translations: translations,
+		},
+		onFirstConsent: onChoice,
+		onChange: onChoice,
+	} );
+
+	// API pour les autres scripts (MRZ Maps, templates GTM…).
+	window.mrzCookies = {
+		has: function ( category ) {
+			return CookieConsent.acceptedCategory( category );
+		},
+		onChange: function ( callback ) {
+			document.addEventListener( 'mrzco:change', function ( event ) {
+				callback( event.detail );
+			} );
+		},
+		show: function () {
+			CookieConsent.showPreferences();
+		},
+	};
+
+	// Réouverture : lien de menu « #mrzco », classe « mrzco-open », shortcode [mrzco_manage].
+	document.addEventListener( 'click', function ( event ) {
+		var trigger = event.target.closest && event.target.closest( 'a[href$="#mrzco"], .mrzco-open' );
+
+		if ( ! trigger ) {
+			return;
+		}
+
+		event.preventDefault();
+		CookieConsent.showPreferences();
+	} );
+} )();

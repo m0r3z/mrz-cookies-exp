@@ -1,0 +1,24 @@
+/*
+ * MRZ Cookies Exp : ajustements de la librairie cookieconsent.
+ *
+ * Les trois boutons (tout refuser, personnaliser, tout accepter) ont le même
+ * style : les boutons secondaires reprennent les valeurs des boutons principaux.
+ * Couleurs réglables : --mrzco-button-bg et --mrzco-button-color (réglages ou thème).
+ */
+#cc-main {
+	--cc-font-family: inherit;
+	--cc-btn-primary-bg: var(--mrzco-button-bg, #30363c);
+	--cc-btn-primary-color: var(--mrzco-button-color, #fff);
+	--cc-btn-primary-border-color: var(--cc-btn-primary-bg);
+	--cc-btn-primary-hover-bg: var(--mrzco-button-bg, #000);
+	--cc-btn-primary-hover-color: var(--mrzco-button-color, #fff);
+	--cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg);
+	--cc-btn-secondary-bg: var(--cc-btn-primary-bg);
+	--cc-btn-secondary-color: var(--cc-btn-primary-color);
+	--cc-btn-secondary-border-color: var(--cc-btn-primary-border-color);
+	--cc-btn-secondary-hover-bg: var(--cc-btn-primary-hover-bg);
+	--cc-btn-secondary-hover-color: var(--cc-btn-primary-hover-color);
+	--cc-btn-secondary-hover-border-color: var(--cc-btn-primary-hover-border-color);
+	--cc-toggle-on-bg: var(--cc-btn-primary-bg);
+	--cc-link-color: inherit;
+}

@@ -15,6 +15,9 @@ final class Plugin {
 		// Traductions livrées dans languages/. Un pack de translate.wordpress.org
 		// reste prioritaire s'il existe.
 		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
+
+		( new Settings() )->register();
+		( new Frontend() )->register();
 	}
 
 	public function load_textdomain() {
