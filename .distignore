@@ -33,3 +33,6 @@ phpcs.xml
 
 # Plan de travail (hors git)
 PLAN.md
+
+# Documentation du dépôt (conteneur GTM type)
+docs
