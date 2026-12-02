@@ -25,7 +25,7 @@ final class Settings {
 		return array(
 			'gtm_id'       => '',
 			'services'     => array(),
-			'consent_mode' => 'basic',
+			'consent_mode' => 'advanced',
 			'privacy_page' => 0,
 			'button_bg'    => '',
 			'button_color' => '',
@@ -114,7 +114,7 @@ final class Settings {
 		$services = array_values( array_intersect( array_keys( Services::all() ), $services ) );
 
 		$clean['services']     = $services;
-		$clean['consent_mode'] = ( isset( $input['consent_mode'] ) && 'advanced' === $input['consent_mode'] ) ? 'advanced' : 'basic';
+		$clean['consent_mode'] = ( isset( $input['consent_mode'] ) && 'basic' === $input['consent_mode'] ) ? 'basic' : 'advanced';
 		$clean['privacy_page'] = isset( $input['privacy_page'] ) ? absint( $input['privacy_page'] ) : 0;
 
 		foreach ( array( 'button_bg', 'button_color' ) as $key ) {

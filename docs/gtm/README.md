@@ -4,8 +4,8 @@ Deux variantes à importer dans le conteneur Google Tag Manager du client, selon
 
 | Fichier | Réglage du plugin | Balises Google sur un refus |
 |---|---|---|
-| `mrzco-gtm-basic.json` | Base (par défaut) | ne partent pas |
-| `mrzco-gtm-advanced.json` | Avancé (clients Google Ads) | partent sans cookie (pings pour la modélisation) |
+| `mrzco-gtm-basic.json` | Base | ne partent pas |
+| `mrzco-gtm-advanced.json` | Avancé (par défaut) | partent sans cookie (pings pour la modélisation) |
 
 Dans les deux variantes, le pixel Meta ne part **que** sur le déclencheur « Consentement publicité » : il ne lit pas le Consent Mode.
 
