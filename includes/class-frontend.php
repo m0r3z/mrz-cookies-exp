@@ -22,6 +22,77 @@ final class Frontend {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_shortcode( 'mrzco_manage', array( $this, 'shortcode_manage' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( $this, 'rocket_delay_js_exclusions' ) );
+		add_action( 'admin_bar_menu', array( $this, 'admin_bar_order_node' ), 100 );
+		add_action( 'wp_footer', array( $this, 'print_order_alert' ) );
+	}
+
+	/**
+	 * Le contrôle d'ordre ne concerne que les administrateurs, sur le front.
+	 * Leurs pages ne sont pas servies depuis le cache.
+	 *
+	 * @return bool
+	 */
+	private function checks_order() {
+		return ! is_admin() && current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Avant notre état par défaut : GTM ou un autre Consent Mode déjà là
+	 * veut dire que le Consent Mode du plugin arrive trop tard.
+	 */
+	private function order_check_script() {
+		$messages = array(
+			'gtm'     => __( 'MRZ Cookies: Google Tag Manager was loaded before the default consent state. Remove the other Google Tag Manager snippet (theme or plugin).', 'mrz-cookies-exp' ),
+			'consent' => __( 'MRZ Cookies: another default consent state was set before the plugin. Remove the other Consent Mode setup.', 'mrz-cookies-exp' ),
+		);
+
+		$script = <<<'JS'
+( function () {
+	var layer = window.dataLayer || [];
+	var issue = '';
+	if ( window.google_tag_manager || layer.some( function ( entry ) { return entry && entry.event === 'gtm.js'; } ) ) {
+		issue = 'gtm';
+	} else if ( layer.some( function ( entry ) { return entry && entry[0] === 'consent' && entry[1] === 'default'; } ) ) {
+		issue = 'consent';
+	}
+	if ( issue ) {
+		window.mrzcoOrderIssue = issue;
+		console.warn( __MESSAGES__[ issue ] );
+	}
+} )();
+JS;
+
+		return str_replace( '__MESSAGES__', wp_json_encode( $messages ), $script );
+	}
+
+	/**
+	 * Alerte de la barre d'admin, masquée tant que le navigateur n'a rien vu.
+	 *
+	 * @param \WP_Admin_Bar $admin_bar Barre d'admin.
+	 */
+	public function admin_bar_order_node( $admin_bar ) {
+		if ( ! $this->checks_order() ) {
+			return;
+		}
+
+		$admin_bar->add_node(
+			array(
+				'id'    => 'mrzco-order',
+				'title' => esc_html__( 'MRZ Cookies: Consent Mode loaded too late', 'mrz-cookies-exp' ),
+				'href'  => admin_url( 'options-general.php?page=' . Settings::PAGE . '#mrzco-detection' ),
+			)
+		);
+	}
+
+	public function print_order_alert() {
+		if ( ! $this->checks_order() ) {
+			return;
+		}
+
+		wp_print_inline_script_tag(
+			"document.addEventListener( 'DOMContentLoaded', function () { var node = document.getElementById( 'wp-admin-bar-mrzco-order' ); if ( window.mrzcoOrderIssue && node ) { node.classList.add( 'mrzco-visible' ); } } );",
+			array( 'data-mrzco' => 'order-alert' )
+		);
 	}
 
 	/**
@@ -81,6 +152,10 @@ JS;
 			$consent_mode
 		);
 
+		if ( $this->checks_order() ) {
+			$consent_mode = $this->order_check_script() . "\n" . $consent_mode;
+		}
+
 		wp_print_inline_script_tag(
 			$consent_mode,
 			array(
@@ -107,6 +182,11 @@ JS;
 	}
 
 	public function enqueue() {
+		// La barre d'admin est rendue en pied de page : son style se prépare ici.
+		if ( $this->checks_order() && is_admin_bar_showing() ) {
+			wp_add_inline_style( 'admin-bar', '#wpadminbar #wp-admin-bar-mrzco-order{display:none}#wpadminbar #wp-admin-bar-mrzco-order.mrzco-visible{display:block}' );
+		}
+
 		$categories = $this->active_categories();
 
 		// Sans catégorie facultative, il n'y a rien à demander.

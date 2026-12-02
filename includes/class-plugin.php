@@ -17,6 +17,7 @@ final class Plugin {
 		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
 
 		( new Settings() )->register();
+		( new Detector() )->register();
 		( new Frontend() )->register();
 	}
 

@@ -173,7 +173,70 @@ final class Settings {
 				submit_button();
 				?>
 			</form>
+			<?php $this->render_detection(); ?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Résultat de la détection des traceurs : plugins actifs (lus à chaque
+	 * affichage) et dernière analyse de l'accueil.
+	 */
+	private function render_detection() {
+		$scan     = get_option( Detector::OPTION, array() );
+		$scan     = is_array( $scan ) ? $scan : array();
+		$findings = array_merge( Detector::plugin_findings(), isset( $scan['findings'] ) ? (array) $scan['findings'] : array() );
+		?>
+		<h2 id="mrzco-detection"><?php esc_html_e( 'Tracker detection', 'mrz-cookies-exp' ); ?></h2>
+		<p><?php esc_html_e( 'Only one source should remain: this plugin, which sets the default consent state and then loads Google Tag Manager.', 'mrz-cookies-exp' ); ?></p>
+		<p>
+			<?php
+			if ( ! empty( $scan['time'] ) ) {
+				printf(
+					/* translators: %s: date and time of the last analysis. */
+					esc_html__( 'Last analysis of the homepage: %s.', 'mrz-cookies-exp' ),
+					esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $scan['time'] ) )
+				);
+			} else {
+				esc_html_e( 'The homepage has not been analyzed yet.', 'mrz-cookies-exp' );
+			}
+			?>
+		</p>
+		<?php if ( ! empty( $scan['error'] ) ) : ?>
+			<div class="notice notice-error inline"><p>
+				<?php
+				/* translators: %s: error message. */
+				printf( esc_html__( 'The homepage could not be analyzed: %s', 'mrz-cookies-exp' ), esc_html( $scan['error'] ) );
+				?>
+			</p></div>
+		<?php endif; ?>
+		<?php if ( $findings ) : ?>
+			<table class="widefat striped">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Source', 'mrz-cookies-exp' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'ID', 'mrz-cookies-exp' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Recommended action', 'mrz-cookies-exp' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $findings as $finding ) : ?>
+						<tr>
+							<td><?php echo esc_html( $finding['source'] ); ?></td>
+							<td><code><?php echo esc_html( $finding['id'] ? $finding['id'] : '–' ); ?></code></td>
+							<td><?php echo esc_html( $finding['advice'] ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		<?php elseif ( ! empty( $scan['time'] ) && empty( $scan['error'] ) ) : ?>
+			<div class="notice notice-success inline"><p><?php esc_html_e( 'Nothing found: the plugin is the only source.', 'mrz-cookies-exp' ); ?></p></div>
+		<?php endif; ?>
+		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+			<input type="hidden" name="action" value="<?php echo esc_attr( Detector::ACTION ); ?>" />
+			<?php wp_nonce_field( Detector::ACTION ); ?>
+			<?php submit_button( __( 'Analyze the homepage', 'mrz-cookies-exp' ), 'secondary', 'mrzco-scan', false ); ?>
+		</form>
 		<?php
 	}
 

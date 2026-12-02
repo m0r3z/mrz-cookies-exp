@@ -29,6 +29,7 @@ This plugin is under development.
 * Withdrawal: known cookies (`_ga`, `_gid`, `_gcl_*`, `_fbp`, `_fbc`) are erased and the page reloads.
 * Reopen the preferences with a menu link to `#mrzco`, any element with the `mrzco-open` class, or the `[mrzco_manage]` shortcode.
 * JavaScript API: `window.mrzCookies.has( 'analytics' )`, `window.mrzCookies.onChange( callback )` and the `mrzco:change` event on `document`.
+* Tracker detection: known tracking plugins and other consent banners, plus an analysis of the homepage HTML (another Google Tag Manager, gtag.js, Meta Pixel, another default consent state) on each save or on demand. Logged-in administrators also get a console warning and an admin bar alert when Google Tag Manager loads before the default consent state.
 * Button colors in the settings, or with the `--mrzco-button-bg` and `--mrzco-button-color` CSS variables.
 * Works with page caching: everything is decided in the browser. Scripts are excluded from WP Rocket's "Delay JavaScript execution".
 

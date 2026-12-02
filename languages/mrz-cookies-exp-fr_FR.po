@@ -39,63 +39,63 @@ msgstr "Morez.co"
 msgid "https://morez.co"
 msgstr "https://morez.co"
 
-#: includes/class-frontend.php:156
+#: includes/class-frontend.php:236
 msgid "Choose for each purpose whether you accept cookies. Your choice is kept for 6 months, and you can change it at any time."
 msgstr "Choisissez pour chaque finalité si vous acceptez les cookies. Votre choix est conservé 6 mois, et vous pouvez le modifier à tout moment."
 
-#: includes/class-frontend.php:159
+#: includes/class-frontend.php:239
 msgid "Strictly necessary cookies"
 msgstr "Cookies strictement nécessaires"
 
-#: includes/class-frontend.php:160
+#: includes/class-frontend.php:240
 msgid "These cookies are needed for the site to work: your cookie choices, security, and the cart on a shop. They cannot be disabled."
 msgstr "Ces cookies sont indispensables au fonctionnement du site : vos choix en matière de cookies, la sécurité, et le panier d’une boutique. Ils ne peuvent pas être désactivés."
 
-#: includes/class-frontend.php:192
+#: includes/class-frontend.php:272
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
-#: includes/class-frontend.php:201
+#: includes/class-frontend.php:281
 msgid "Your choice regarding cookies"
 msgstr "Vos choix en matière de cookies"
 
 #. translators: %s: list of purposes, e.g. "audience measurement and advertising".
-#: includes/class-frontend.php:205
+#: includes/class-frontend.php:285
 #, php-format
 msgid "With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time."
 msgstr "Avec votre accord, nous utilisons des cookies pour %s. Vous pouvez les accepter, les refuser ou choisir par finalité, et changer d’avis à tout moment."
 
-#: includes/class-frontend.php:209
-#: includes/class-frontend.php:217
+#: includes/class-frontend.php:289
+#: includes/class-frontend.php:297
 msgid "Accept all"
 msgstr "Tout accepter"
 
-#: includes/class-frontend.php:210
-#: includes/class-frontend.php:218
+#: includes/class-frontend.php:290
+#: includes/class-frontend.php:298
 msgid "Reject all"
 msgstr "Tout refuser"
 
-#: includes/class-frontend.php:211
+#: includes/class-frontend.php:291
 msgid "Customize"
 msgstr "Personnaliser"
 
-#: includes/class-frontend.php:212
+#: includes/class-frontend.php:292
 msgid "Continue without accepting"
 msgstr "Continuer sans accepter"
 
-#: includes/class-frontend.php:216
+#: includes/class-frontend.php:296
 msgid "Cookie preferences"
 msgstr "Préférences de cookies"
 
-#: includes/class-frontend.php:219
+#: includes/class-frontend.php:299
 msgid "Save my choices"
 msgstr "Enregistrer mes choix"
 
-#: includes/class-frontend.php:220
+#: includes/class-frontend.php:300
 msgid "Close"
 msgstr "Fermer"
 
-#: includes/class-frontend.php:240
+#: includes/class-frontend.php:320
 msgid "Cookie settings"
 msgstr "Gérer les cookies"
 
@@ -142,12 +142,12 @@ msgid "Google Tag Manager container ID"
 msgstr "ID du conteneur Google Tag Manager"
 
 #: includes/class-settings.php:85
-#: includes/class-settings.php:192
+#: includes/class-settings.php:255
 msgid "Services used on the site"
 msgstr "Services utilisés sur le site"
 
 #: includes/class-settings.php:86
-#: includes/class-settings.php:208
+#: includes/class-settings.php:271
 msgid "Consent Mode"
 msgstr "Consent Mode"
 
@@ -180,30 +180,150 @@ msgstr "MRZ Cookies"
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/class-settings.php:184
+#: includes/class-settings.php:247
 msgid "The plugin loads the container right after the default consent state. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site."
 msgstr "Le plugin charge le conteneur juste après l’état de consentement par défaut. Retirez du site tout autre code Google Tag Manager, Google Analytics ou pixel Meta."
 
-#: includes/class-settings.php:200
+#: includes/class-settings.php:263
 msgid "A category without any checked service is not shown in the banner. Changing this list asks every visitor for consent again."
 msgstr "Une catégorie sans service coché n’apparaît pas dans le bandeau. Modifier cette liste redemande le consentement à tous les visiteurs."
 
-#: includes/class-settings.php:211
+#: includes/class-settings.php:274
 msgid "Basic: no Google tag fires when the visitor refuses."
 msgstr "Base : aucune balise Google ne se déclenche quand le visiteur refuse."
 
-#: includes/class-settings.php:215
+#: includes/class-settings.php:278
 msgid "Advanced: Google tags send cookieless pings when the visitor refuses (conversion modeling)."
 msgstr "Avancé : les balises Google envoient des pings sans cookie quand le visiteur refuse (modélisation des conversions)."
 
-#: includes/class-settings.php:218
+#: includes/class-settings.php:281
 msgid "Pushed to the data layer as mrzco_mode. Use the matching variant of the Google Tag Manager container."
 msgstr "Transmis au dataLayer sous le nom mrzco_mode. Utilisez la variante correspondante du conteneur Google Tag Manager."
 
-#: includes/class-settings.php:228
+#: includes/class-settings.php:291
 msgid "WordPress privacy policy page"
 msgstr "Page de confidentialité de WordPress"
 
-#: includes/class-settings.php:245
+#: includes/class-settings.php:308
 msgid "If the site uses a page cache, clear it after saving so that visitors get the new settings."
 msgstr "Si le site utilise un cache de pages, videz-le après l’enregistrement pour que les visiteurs reçoivent les nouveaux réglages."
+
+#. translators: %s: plugin name.
+#: includes/class-detector.php:72
+#, php-format
+msgid "Active plugin: %s"
+msgstr "Plugin actif : %s"
+
+#: includes/class-detector.php:75
+msgid "Another consent banner: deactivate it."
+msgstr "Autre bandeau de consentement : le désactiver."
+
+#: includes/class-detector.php:76
+msgid "Deactivate it, or turn off the tags it adds. Move the tags into Google Tag Manager."
+msgstr "Le désactiver, ou couper les balises qu’il ajoute. Passer ces balises dans Google Tag Manager."
+
+#: includes/class-detector.php:84
+msgid "Rank Math Analytics module"
+msgstr "Module Analytics de Rank Math"
+
+#: includes/class-detector.php:86
+msgid "Check that it does not install the Google Analytics code (Rank Math > General Settings > Analytics)."
+msgstr "Vérifier qu’il n’installe pas le code Google Analytics (Rank Math > Réglages généraux > Analytics)."
+
+#. translators: %d: HTTP status code.
+#: includes/class-detector.php:118
+#, php-format
+msgid "The homepage answered with HTTP status %d."
+msgstr "L’accueil a répondu avec le code HTTP %d."
+
+#: includes/class-detector.php:149
+msgid "Google Tag Manager loaded by another source (theme or plugin)"
+msgstr "Google Tag Manager chargé par une autre source (thème ou plugin)"
+
+#: includes/class-detector.php:151
+msgid "Remove this snippet: the plugin loads your container itself, after the default consent state."
+msgstr "Retirer ce code : le plugin charge lui-même votre conteneur, après l’état de consentement par défaut."
+
+#: includes/class-detector.php:157
+msgid "Google tag (gtag.js) added directly"
+msgstr "Balise Google (gtag.js) ajoutée directement"
+
+#: includes/class-detector.php:159
+msgid "Move this tag into Google Tag Manager, then remove the code."
+msgstr "Passer cette balise dans Google Tag Manager, puis retirer le code."
+
+#: includes/class-detector.php:165
+msgid "Meta Pixel added directly"
+msgstr "Pixel Meta ajouté directement"
+
+#: includes/class-detector.php:167
+msgid "Move the pixel into Google Tag Manager, on the advertising consent trigger only, then remove the code."
+msgstr "Passer le pixel dans Google Tag Manager, sur le seul déclencheur de consentement publicité, puis retirer le code."
+
+#: includes/class-detector.php:173
+msgid "Another default consent state (Consent Mode)"
+msgstr "Autre état de consentement par défaut (Consent Mode)"
+
+#: includes/class-detector.php:175
+msgid "Remove the other Consent Mode setup (another banner, Site Kit, theme): the plugin sets it."
+msgstr "Retirer l’autre configuration du Consent Mode (autre bandeau, Site Kit, thème) : le plugin s’en charge."
+
+#: includes/class-detector.php:201
+msgid "Sorry, you are not allowed to do that."
+msgstr "Désolé, vous n’avez pas l’autorisation de faire cela."
+
+#: includes/class-frontend.php:45
+msgid "MRZ Cookies: Google Tag Manager was loaded before the default consent state. Remove the other Google Tag Manager snippet (theme or plugin)."
+msgstr "MRZ Cookies : Google Tag Manager a été chargé avant l’état de consentement par défaut. Retirez l’autre code Google Tag Manager (thème ou plugin)."
+
+#: includes/class-frontend.php:46
+msgid "MRZ Cookies: another default consent state was set before the plugin. Remove the other Consent Mode setup."
+msgstr "MRZ Cookies : un autre état de consentement par défaut a été posé avant le plugin. Retirez l’autre configuration du Consent Mode."
+
+#: includes/class-frontend.php:81
+msgid "MRZ Cookies: Consent Mode loaded too late"
+msgstr "MRZ Cookies : Consent Mode chargé trop tard"
+
+#: includes/class-settings.php:190
+msgid "Tracker detection"
+msgstr "Détection des traceurs"
+
+#: includes/class-settings.php:191
+msgid "Only one source should remain: this plugin, which sets the default consent state and then loads Google Tag Manager."
+msgstr "Il ne doit rester qu’une source : ce plugin, qui pose l’état de consentement par défaut puis charge Google Tag Manager."
+
+#. translators: %s: date and time of the last analysis.
+#: includes/class-settings.php:197
+#, php-format
+msgid "Last analysis of the homepage: %s."
+msgstr "Dernière analyse de l’accueil : %s."
+
+#: includes/class-settings.php:201
+msgid "The homepage has not been analyzed yet."
+msgstr "L’accueil n’a pas encore été analysé."
+
+#. translators: %s: error message.
+#: includes/class-settings.php:209
+#, php-format
+msgid "The homepage could not be analyzed: %s"
+msgstr "L’accueil n’a pas pu être analysé : %s"
+
+#: includes/class-settings.php:217
+msgid "Source"
+msgstr "Source"
+
+#: includes/class-settings.php:218
+msgid "ID"
+msgstr "ID"
+
+#: includes/class-settings.php:219
+msgid "Recommended action"
+msgstr "Action conseillée"
+
+#: includes/class-settings.php:233
+msgid "Nothing found: the plugin is the only source."
+msgstr "Rien trouvé : le plugin est la seule source."
+
+#: includes/class-settings.php:238
+msgid "Analyze the homepage"
+msgstr "Analyser l’accueil"

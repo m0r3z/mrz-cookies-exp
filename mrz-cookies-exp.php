@@ -33,6 +33,7 @@ define( 'MRZCO_BASENAME', plugin_basename( __FILE__ ) );
 
 require_once MRZCO_DIR . 'includes/class-services.php';
 require_once MRZCO_DIR . 'includes/class-settings.php';
+require_once MRZCO_DIR . 'includes/class-detector.php';
 require_once MRZCO_DIR . 'includes/class-frontend.php';
 require_once MRZCO_DIR . 'includes/class-plugin.php';
 
