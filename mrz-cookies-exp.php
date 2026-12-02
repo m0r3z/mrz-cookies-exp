@@ -34,8 +34,12 @@ define( 'MRZCO_BASENAME', plugin_basename( __FILE__ ) );
 require_once MRZCO_DIR . 'includes/class-services.php';
 require_once MRZCO_DIR . 'includes/class-settings.php';
 require_once MRZCO_DIR . 'includes/class-detector.php';
+require_once MRZCO_DIR . 'includes/class-consent-log.php';
 require_once MRZCO_DIR . 'includes/class-frontend.php';
 require_once MRZCO_DIR . 'includes/class-plugin.php';
+
+register_activation_hook( __FILE__, array( 'Mrzco\\Consent_Log', 'install' ) );
+register_deactivation_hook( __FILE__, array( 'Mrzco\\Consent_Log', 'deactivate' ) );
 
 add_action(
 	'plugins_loaded',

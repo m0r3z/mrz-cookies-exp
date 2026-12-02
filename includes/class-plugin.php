@@ -18,6 +18,7 @@ final class Plugin {
 
 		( new Settings() )->register();
 		( new Detector() )->register();
+		( new Consent_Log() )->register();
 		( new Frontend() )->register();
 	}
 

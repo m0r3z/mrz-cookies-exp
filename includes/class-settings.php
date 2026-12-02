@@ -174,6 +174,7 @@ final class Settings {
 				?>
 			</form>
 			<?php $this->render_detection(); ?>
+			<?php $this->render_log(); ?>
 		</div>
 		<?php
 	}
@@ -237,6 +238,41 @@ final class Settings {
 			<?php wp_nonce_field( Detector::ACTION ); ?>
 			<?php submit_button( __( 'Analyze the homepage', 'mrz-cookies-exp' ), 'secondary', 'mrzco-scan', false ); ?>
 		</form>
+		<?php
+	}
+
+	/**
+	 * Journal de preuve : nombre d'enregistrements et export CSV.
+	 */
+	private function render_log() {
+		$count = Consent_Log::count();
+		?>
+		<h2 id="mrzco-log"><?php esc_html_e( 'Consent log', 'mrz-cookies-exp' ); ?></h2>
+		<p>
+			<?php
+			printf(
+				/* translators: %d: number of months. */
+				esc_html__( 'Each visitor choice is recorded as proof of consent: a random identifier (the one in the visitor\'s cookie), the date, the configuration version, the choice for each purpose and the page address. No IP address, no browser data. Entries are deleted after %d months.', 'mrz-cookies-exp' ),
+				(int) Consent_Log::RETENTION_MONTHS
+			);
+			?>
+		</p>
+		<p>
+			<?php
+			printf(
+				/* translators: %s: number of entries. */
+				esc_html( _n( '%s entry in the log.', '%s entries in the log.', $count, 'mrz-cookies-exp' ) ),
+				esc_html( number_format_i18n( $count ) )
+			);
+			?>
+		</p>
+		<?php if ( $count ) : ?>
+			<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+				<input type="hidden" name="action" value="<?php echo esc_attr( Consent_Log::EXPORT_ACTION ); ?>" />
+				<?php wp_nonce_field( Consent_Log::EXPORT_ACTION ); ?>
+				<?php submit_button( __( 'Export as CSV', 'mrz-cookies-exp' ), 'secondary', 'mrzco-export', false ); ?>
+			</form>
+		<?php endif; ?>
 		<?php
 	}
 

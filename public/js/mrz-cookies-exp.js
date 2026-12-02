@@ -47,6 +47,31 @@
 		} );
 
 		document.dispatchEvent( new CustomEvent( 'mrzco:change', { detail: state } ) );
+
+		logChoice( state );
+	}
+
+	// Preuve du consentement : envoyée même si la page se recharge (keepalive).
+	function logChoice( state ) {
+		var cookie = CookieConsent.getCookie();
+
+		if ( ! config.logUrl || ! cookie.consentId || ! window.fetch ) {
+			return;
+		}
+
+		window.fetch( config.logUrl, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			credentials: 'omit',
+			keepalive: true,
+			body: JSON.stringify( {
+				consent_id: cookie.consentId,
+				revision: cookie.revision,
+				analytics: state.analytics,
+				ads: state.ads,
+				url: window.location.origin + window.location.pathname,
+			} ),
+		} ).catch( function () {} );
 	}
 
 	// Catégories : cookies à effacer au retrait, puis rechargement de la page
