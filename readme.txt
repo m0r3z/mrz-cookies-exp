@@ -25,7 +25,9 @@ This plugin is under development.
 * Google Consent Mode v2: default state set to denied first thing in the head, updated right away for returning visitors, then on each choice.
 * Google Tag Manager container loaded by the plugin, after the default consent state.
 * `mrzco_update` event and `mrzco_analytics`, `mrzco_ads`, `mrzco_mode` variables in the data layer.
-* Choice kept for 6 months. The banner shows again when the list of services changes.
+* Choice kept for 6 months. The banner shows again when the list of services changes, or for everyone with the "Ask all visitors for consent again" button.
+* `[mrzco_cookies]` shortcode: table of the cookies used (purpose, service, cookie names), for the privacy policy.
+* Polylang: the banner follows the language of the page, and the privacy policy link points to the translated page.
 * Withdrawal: known cookies (`_ga`, `_gid`, `_gcl_*`, `_fbp`, `_fbc`) are erased and the page reloads.
 * Reopen the preferences with a menu link to `#mrzco`, any element with the `mrzco-open` class, or the `[mrzco_manage]` shortcode.
 * JavaScript API: `window.mrzCookies.has( 'analytics' )`, `window.mrzCookies.onChange( callback )` and the `mrzco:change` event on `document`.
@@ -51,7 +53,7 @@ Development happens publicly on GitHub: https://github.com/m0r3z/mrz-cookies-exp
 1. Upload the plugin to `/wp-content/plugins/mrz-cookies-exp` and activate it.
 2. Open Settings > MRZ Cookies, enter your Google Tag Manager container ID and check the services used on the site.
 3. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site.
-4. Add a "Cookie settings" link to the footer: a menu link to `#mrzco`, or the `[mrzco_manage]` shortcode.
+4. Add a "Cookie settings" link to the footer: a menu link to `#mrzco`, or the `[mrzco_manage]` shortcode. Add the `[mrzco_cookies]` shortcode to the privacy policy page.
 5. If the site uses a page cache, clear it after each change of settings.
 
 == Changelog ==

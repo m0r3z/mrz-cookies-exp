@@ -21,6 +21,7 @@ final class Frontend {
 		add_action( 'wp_head', array( $this, 'print_head' ), 1 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_shortcode( 'mrzco_manage', array( $this, 'shortcode_manage' ) );
+		add_shortcode( 'mrzco_cookies', array( $this, 'shortcode_cookies' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( $this, 'rocket_delay_js_exclusions' ) );
 		add_action( 'admin_bar_menu', array( $this, 'admin_bar_order_node' ), 100 );
 		add_action( 'wp_footer', array( $this, 'print_order_alert' ) );
@@ -325,6 +326,58 @@ JS;
 		);
 
 		return '<button type="button" class="mrzco-open mrzco-manage">' . esc_html( $atts['label'] ) . '</button>';
+	}
+
+	/**
+	 * [mrzco_cookies] : tableau des cookies, pour la politique de confidentialité.
+	 * Le cookie du plugin, puis les services cochés dans les réglages.
+	 *
+	 * @return string
+	 */
+	public function shortcode_cookies() {
+		$categories = $this->active_categories();
+
+		// Sans service, pas de bandeau ni de cookie : rien à lister.
+		if ( empty( $categories ) ) {
+			return '';
+		}
+
+		$labels = Services::categories();
+		$rows   = array(
+			array(
+				'purpose' => __( 'Strictly necessary', 'mrz-cookies-exp' ),
+				'service' => __( 'Your cookie choices', 'mrz-cookies-exp' ),
+				'cookies' => self::COOKIE,
+			),
+		);
+
+		foreach ( $categories as $category => $services ) {
+			foreach ( $services as $service ) {
+				$names = array();
+
+				foreach ( $service['cookies'] as $cookie ) {
+					$names[] = $cookie['prefix'] ? $cookie['name'] . '*' : $cookie['name'];
+				}
+
+				$rows[] = array(
+					'purpose' => $labels[ $category ]['title'],
+					'service' => $service['label'],
+					'cookies' => implode( ', ', $names ),
+				);
+			}
+		}
+
+		$html = '<table class="mrzco-cookies"><thead><tr>'
+			. '<th scope="col">' . esc_html__( 'Purpose', 'mrz-cookies-exp' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'Service', 'mrz-cookies-exp' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'Cookies', 'mrz-cookies-exp' ) . '</th>'
+			. '</tr></thead><tbody>';
+
+		foreach ( $rows as $row ) {
+			$html .= '<tr><td>' . esc_html( $row['purpose'] ) . '</td><td>' . esc_html( $row['service'] ) . '</td><td><code>' . esc_html( $row['cookies'] ) . '</code></td></tr>';
+		}
+
+		return $html . '</tbody></table>';
 	}
 
 	/**

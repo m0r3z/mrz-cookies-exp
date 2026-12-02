@@ -39,63 +39,63 @@ msgstr "Morez.co"
 msgid "https://morez.co"
 msgstr "https://morez.co"
 
-#: includes/class-frontend.php:236
+#: includes/class-frontend.php:237
 msgid "Choose for each purpose whether you accept cookies. Your choice is kept for 6 months, and you can change it at any time."
 msgstr "Choisissez pour chaque finalité si vous acceptez les cookies. Votre choix est conservé 6 mois, et vous pouvez le modifier à tout moment."
 
-#: includes/class-frontend.php:239
+#: includes/class-frontend.php:240
 msgid "Strictly necessary cookies"
 msgstr "Cookies strictement nécessaires"
 
-#: includes/class-frontend.php:240
+#: includes/class-frontend.php:241
 msgid "These cookies are needed for the site to work: your cookie choices, security, and the cart on a shop. They cannot be disabled."
 msgstr "Ces cookies sont indispensables au fonctionnement du site : vos choix en matière de cookies, la sécurité, et le panier d’une boutique. Ils ne peuvent pas être désactivés."
 
-#: includes/class-frontend.php:272
+#: includes/class-frontend.php:273
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
-#: includes/class-frontend.php:282
+#: includes/class-frontend.php:283
 msgid "Your choice regarding cookies"
 msgstr "Vos choix en matière de cookies"
 
 #. translators: %s: list of purposes, e.g. "audience measurement and advertising".
-#: includes/class-frontend.php:286
+#: includes/class-frontend.php:287
 #, php-format
 msgid "With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time."
 msgstr "Avec votre accord, nous utilisons des cookies pour %s. Vous pouvez les accepter, les refuser ou choisir par finalité, et changer d’avis à tout moment."
 
-#: includes/class-frontend.php:290
-#: includes/class-frontend.php:298
+#: includes/class-frontend.php:291
+#: includes/class-frontend.php:299
 msgid "Accept all"
 msgstr "Tout accepter"
 
-#: includes/class-frontend.php:291
-#: includes/class-frontend.php:299
+#: includes/class-frontend.php:292
+#: includes/class-frontend.php:300
 msgid "Reject all"
 msgstr "Tout refuser"
 
-#: includes/class-frontend.php:292
+#: includes/class-frontend.php:293
 msgid "Customize"
 msgstr "Personnaliser"
 
-#: includes/class-frontend.php:293
+#: includes/class-frontend.php:294
 msgid "Continue without accepting"
 msgstr "Continuer sans accepter"
 
-#: includes/class-frontend.php:297
+#: includes/class-frontend.php:298
 msgid "Cookie preferences"
 msgstr "Préférences de cookies"
 
-#: includes/class-frontend.php:300
+#: includes/class-frontend.php:301
 msgid "Save my choices"
 msgstr "Enregistrer mes choix"
 
-#: includes/class-frontend.php:301
+#: includes/class-frontend.php:302
 msgid "Close"
 msgstr "Fermer"
 
-#: includes/class-frontend.php:321
+#: includes/class-frontend.php:322
 msgid "Cookie settings"
 msgstr "Gérer les cookies"
 
@@ -131,83 +131,83 @@ msgstr "la publicité"
 msgid "These cookies help us measure the performance of our ads and show you relevant ads on other sites. Services: %s."
 msgstr "Ces cookies nous permettent de mesurer l’efficacité de nos publicités et de vous en montrer de pertinentes sur d’autres sites. Services : %s."
 
-#: includes/class-settings.php:81
+#: includes/class-settings.php:121
 msgid "Tracking"
 msgstr "Suivi"
 
-#: includes/class-settings.php:82
+#: includes/class-settings.php:122
 msgid "Banner"
 msgstr "Bandeau"
 
-#: includes/class-settings.php:84
+#: includes/class-settings.php:124
 msgid "Google Tag Manager container ID"
 msgstr "ID du conteneur Google Tag Manager"
 
-#: includes/class-settings.php:85
-#: includes/class-settings.php:291
+#: includes/class-settings.php:125
+#: includes/class-settings.php:334
 msgid "Services used on the site"
 msgstr "Services utilisés sur le site"
 
-#: includes/class-settings.php:86
-#: includes/class-settings.php:307
+#: includes/class-settings.php:126
+#: includes/class-settings.php:350
 msgid "Consent Mode"
 msgstr "Consent Mode"
 
-#: includes/class-settings.php:87
+#: includes/class-settings.php:127
 msgid "Privacy policy page"
 msgstr "Page de politique de confidentialité"
 
-#: includes/class-settings.php:88
+#: includes/class-settings.php:128
 msgid "Button background color"
 msgstr "Couleur de fond des boutons"
 
-#: includes/class-settings.php:89
+#: includes/class-settings.php:129
 msgid "Button text color"
 msgstr "Couleur du texte des boutons"
 
 #: includes/class-consent-log.php:244
-#: includes/class-settings.php:90
+#: includes/class-settings.php:130
 msgid "Configuration version"
 msgstr "Version de la configuration"
 
-#: includes/class-settings.php:110
+#: includes/class-settings.php:150
 msgid "The Google Tag Manager ID must look like GTM-XXXXXXX. The previous value was kept."
 msgstr "L’ID Google Tag Manager doit être de la forme GTM-XXXXXXX. L’ancienne valeur a été conservée."
 
-#: includes/class-settings.php:137
-#: includes/class-settings.php:138
+#: includes/class-settings.php:177
+#: includes/class-settings.php:178
 msgid "MRZ Cookies"
 msgstr "MRZ Cookies"
 
-#: includes/class-settings.php:157
+#: includes/class-settings.php:197
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/class-settings.php:283
+#: includes/class-settings.php:326
 msgid "The plugin loads the container right after the default consent state. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site."
 msgstr "Le plugin charge le conteneur juste après l’état de consentement par défaut. Retirez du site tout autre code Google Tag Manager, Google Analytics ou pixel Meta."
 
-#: includes/class-settings.php:299
+#: includes/class-settings.php:342
 msgid "A category without any checked service is not shown in the banner. Changing this list asks every visitor for consent again."
 msgstr "Une catégorie sans service coché n’apparaît pas dans le bandeau. Modifier cette liste redemande le consentement à tous les visiteurs."
 
-#: includes/class-settings.php:310
+#: includes/class-settings.php:353
 msgid "Basic: no Google tag fires when the visitor refuses."
 msgstr "Base : aucune balise Google ne se déclenche quand le visiteur refuse."
 
-#: includes/class-settings.php:314
+#: includes/class-settings.php:357
 msgid "Advanced: Google tags send cookieless pings when the visitor refuses (conversion modeling)."
 msgstr "Avancé : les balises Google envoient des pings sans cookie quand le visiteur refuse (modélisation des conversions)."
 
-#: includes/class-settings.php:317
+#: includes/class-settings.php:360
 msgid "Pushed to the data layer as mrzco_mode. Use the matching variant of the Google Tag Manager container."
 msgstr "Transmis au dataLayer sous le nom mrzco_mode. Utilisez la variante correspondante du conteneur Google Tag Manager."
 
-#: includes/class-settings.php:327
+#: includes/class-settings.php:370
 msgid "WordPress privacy policy page"
 msgstr "Page de confidentialité de WordPress"
 
-#: includes/class-settings.php:344
+#: includes/class-settings.php:387
 msgid "If the site uses a page cache, clear it after saving so that visitors get the new settings."
 msgstr "Si le site utilise un cache de pages, videz-le après l’enregistrement pour que les visiteurs reçoivent les nouveaux réglages."
 
@@ -273,62 +273,63 @@ msgstr "Retirer l’autre configuration du Consent Mode (autre bandeau, Site Kit
 
 #: includes/class-consent-log.php:222
 #: includes/class-detector.php:201
+#: includes/class-settings.php:92
 msgid "Sorry, you are not allowed to do that."
 msgstr "Désolé, vous n’avez pas l’autorisation de faire cela."
 
-#: includes/class-frontend.php:45
+#: includes/class-frontend.php:46
 msgid "MRZ Cookies: Google Tag Manager was loaded before the default consent state. Remove the other Google Tag Manager snippet (theme or plugin)."
 msgstr "MRZ Cookies : Google Tag Manager a été chargé avant l’état de consentement par défaut. Retirez l’autre code Google Tag Manager (thème ou plugin)."
 
-#: includes/class-frontend.php:46
+#: includes/class-frontend.php:47
 msgid "MRZ Cookies: another default consent state was set before the plugin. Remove the other Consent Mode setup."
 msgstr "MRZ Cookies : un autre état de consentement par défaut a été posé avant le plugin. Retirez l’autre configuration du Consent Mode."
 
-#: includes/class-frontend.php:81
+#: includes/class-frontend.php:82
 msgid "MRZ Cookies: Consent Mode loaded too late"
 msgstr "MRZ Cookies : Consent Mode chargé trop tard"
 
-#: includes/class-settings.php:191
+#: includes/class-settings.php:234
 msgid "Tracker detection"
 msgstr "Détection des traceurs"
 
-#: includes/class-settings.php:192
+#: includes/class-settings.php:235
 msgid "Only one source should remain: this plugin, which sets the default consent state and then loads Google Tag Manager."
 msgstr "Il ne doit rester qu’une source : ce plugin, qui pose l’état de consentement par défaut puis charge Google Tag Manager."
 
 #. translators: %s: date and time of the last analysis.
-#: includes/class-settings.php:198
+#: includes/class-settings.php:241
 #, php-format
 msgid "Last analysis of the homepage: %s."
 msgstr "Dernière analyse de l’accueil : %s."
 
-#: includes/class-settings.php:202
+#: includes/class-settings.php:245
 msgid "The homepage has not been analyzed yet."
 msgstr "L’accueil n’a pas encore été analysé."
 
 #. translators: %s: error message.
-#: includes/class-settings.php:210
+#: includes/class-settings.php:253
 #, php-format
 msgid "The homepage could not be analyzed: %s"
 msgstr "L’accueil n’a pas pu être analysé : %s"
 
-#: includes/class-settings.php:218
+#: includes/class-settings.php:261
 msgid "Source"
 msgstr "Source"
 
-#: includes/class-settings.php:219
+#: includes/class-settings.php:262
 msgid "ID"
 msgstr "ID"
 
-#: includes/class-settings.php:220
+#: includes/class-settings.php:263
 msgid "Recommended action"
 msgstr "Action conseillée"
 
-#: includes/class-settings.php:234
+#: includes/class-settings.php:277
 msgid "Nothing found: the plugin is the only source."
 msgstr "Rien trouvé : le plugin est la seule source."
 
-#: includes/class-settings.php:239
+#: includes/class-settings.php:282
 msgid "Analyze the homepage"
 msgstr "Analyser l’accueil"
 
@@ -352,24 +353,56 @@ msgstr "Identifiant du consentement"
 msgid "Page"
 msgstr "Page"
 
-#: includes/class-settings.php:250
+#: includes/class-settings.php:293
 msgid "Consent log"
 msgstr "Journal des consentements"
 
 #. translators: %d: number of months.
-#: includes/class-settings.php:255
+#: includes/class-settings.php:298
 #, php-format
 msgid "Each visitor choice is recorded as proof of consent: a random identifier (the one in the visitor's cookie), the date, the configuration version, the choice for each purpose and the page address. No IP address, no browser data. Entries are deleted after %d months."
 msgstr "Chaque choix d’un visiteur est enregistré comme preuve du consentement : un identifiant aléatoire (celui du cookie du visiteur), la date, la version de la configuration, le choix pour chaque finalité et l’adresse de la page. Aucune adresse IP, aucune donnée du navigateur. Les entrées sont supprimées au bout de %d mois."
 
 #. translators: %s: number of entries.
-#: includes/class-settings.php:264
+#: includes/class-settings.php:307
 #, php-format
 msgid "%s entry in the log."
 msgid_plural "%s entries in the log."
 msgstr[0] "%s entrée dans le journal."
 msgstr[1] "%s entrées dans le journal."
 
-#: includes/class-settings.php:273
+#: includes/class-settings.php:316
 msgid "Export as CSV"
 msgstr "Exporter en CSV"
+
+#: includes/class-frontend.php:348
+msgid "Strictly necessary"
+msgstr "Strictement nécessaires"
+
+#: includes/class-frontend.php:349
+msgid "Your cookie choices"
+msgstr "Vos choix en matière de cookies"
+
+#: includes/class-frontend.php:371
+msgid "Purpose"
+msgstr "Finalité"
+
+#: includes/class-frontend.php:372
+msgid "Service"
+msgstr "Service"
+
+#: includes/class-frontend.php:373
+msgid "Cookies"
+msgstr "Cookies"
+
+#: includes/class-settings.php:210
+msgid "New configuration version: the banner will show again for every visitor. Clear the page cache if the site uses one."
+msgstr "Nouvelle version de la configuration : le bandeau va réapparaître chez chaque visiteur. Videz le cache de pages si le site en utilise un."
+
+#: includes/class-settings.php:389
+msgid "Ask all visitors for consent again"
+msgstr "Redemander le consentement à tous"
+
+#: includes/class-settings.php:391
+msgid "Creates a new configuration version: the banner shows again for every visitor. The list of services changing does the same automatically."
+msgstr "Crée une nouvelle version de la configuration : le bandeau réapparaît chez chaque visiteur. Un changement dans la liste des services fait la même chose automatiquement."

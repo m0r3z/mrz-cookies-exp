@@ -14,6 +14,16 @@ final class Settings {
 	const OPTION = 'mrzco_settings';
 	const PAGE   = 'mrz-cookies-exp';
 
+	const RECONSENT_ACTION = 'mrzco_reconsent';
+
+	/**
+	 * Vrai pendant « Redemander le consentement » : la version augmente
+	 * même si la liste des services n'a pas changé.
+	 *
+	 * @var bool
+	 */
+	private static $new_revision = false;
+
 	/**
 	 * Valeurs par défaut. `revision` est la version de la configuration :
 	 * elle change quand la liste des services change, et le bandeau
@@ -52,6 +62,12 @@ final class Settings {
 	public static function privacy_url() {
 		$page_id = (int) self::get()['privacy_page'];
 
+		// Polylang : la page dans la langue affichée.
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated = (int) pll_get_post( $page_id );
+			$page_id    = $translated ? $translated : $page_id;
+		}
+
 		if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
 			return (string) get_permalink( $page_id );
 		}
@@ -64,6 +80,30 @@ final class Settings {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . MRZCO_BASENAME, array( $this, 'action_links' ) );
+		add_action( 'admin_post_' . self::RECONSENT_ACTION, array( $this, 'handle_reconsent' ) );
+	}
+
+	/**
+	 * « Redemander le consentement à tous » : nouvelle version de la
+	 * configuration, le bandeau revient chez chaque visiteur.
+	 */
+	public function handle_reconsent() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'mrz-cookies-exp' ), 403 );
+		}
+
+		check_admin_referer( self::RECONSENT_ACTION );
+
+		self::$new_revision = true;
+		update_option( self::OPTION, self::get() );
+		self::$new_revision = false;
+
+		// Message affiché une seule fois, sans paramètre dans l'URL (sinon il
+		// reviendrait après le prochain enregistrement des réglages).
+		set_transient( self::RECONSENT_ACTION . '_' . get_current_user_id(), 1, MINUTE_IN_SECONDS );
+
+		wp_safe_redirect( admin_url( 'options-general.php?page=' . self::PAGE ) );
+		exit;
 	}
 
 	public function register_setting() {
@@ -127,7 +167,7 @@ final class Settings {
 		$new_services = $services;
 		sort( $new_services );
 
-		$clean['revision'] = max( 1, (int) $old['revision'] ) + ( $old_services === $new_services ? 0 : 1 );
+		$clean['revision'] = max( 1, (int) $old['revision'] ) + ( $old_services === $new_services && ! self::$new_revision ? 0 : 1 );
 
 		return $clean;
 	}
@@ -166,6 +206,9 @@ final class Settings {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<?php if ( delete_transient( self::RECONSENT_ACTION . '_' . get_current_user_id() ) ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'New configuration version: the banner will show again for every visitor. Clear the page cache if the site uses one.', 'mrz-cookies-exp' ); ?></p></div>
+			<?php endif; ?>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( 'mrzco' );
@@ -342,6 +385,10 @@ final class Settings {
 		?>
 		<p><strong><?php echo esc_html( (string) self::get()['revision'] ); ?></strong></p>
 		<p class="description"><?php esc_html_e( 'If the site uses a page cache, clear it after saving so that visitors get the new settings.', 'mrz-cookies-exp' ); ?></p>
+		<p>
+			<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::RECONSENT_ACTION ), self::RECONSENT_ACTION ) ); ?>"><?php esc_html_e( 'Ask all visitors for consent again', 'mrz-cookies-exp' ); ?></a>
+		</p>
+		<p class="description"><?php esc_html_e( 'Creates a new configuration version: the banner shows again for every visitor. The list of services changing does the same automatically.', 'mrz-cookies-exp' ); ?></p>
 		<?php
 	}
 }
