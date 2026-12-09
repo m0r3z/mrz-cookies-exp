@@ -110,13 +110,17 @@ final class Settings {
 			$purposes[] = $labels[ $category ]['purpose'];
 		}
 
+		// Le texte d'accroche, puis les finalités : la CNIL demande qu'elles
+		// figurent dès le premier écran.
 		$texts = array(
-			'title' => __( 'Shall we talk cookies?', 'mrz-cookies-exp' ),
-			'text'  => sprintf(
-				/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
-				__( 'With your consent, we would like to use a few cookies for %s. Nothing is set without your go-ahead, and you can change your mind at any time. Sounds good?', 'mrz-cookies-exp' ),
-				wp_sprintf_l( '%l', $purposes )
-			),
+			'title' => __( 'Hi, it\'s us... the cookies!', 'mrz-cookies-exp' ),
+			'text'  => __( 'We waited to be sure that the content of this site interests you before bothering you, but we would love to come along during your visit... Is that OK with you?', 'mrz-cookies-exp' )
+				. "\n"
+				. sprintf(
+					/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
+					__( 'What these cookies are for: %s.', 'mrz-cookies-exp' ),
+					wp_sprintf_l( '%l', $purposes )
+				),
 		);
 
 		if ( $default ) {
