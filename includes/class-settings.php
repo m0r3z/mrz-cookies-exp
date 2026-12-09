@@ -72,7 +72,21 @@ final class Settings {
 			return (string) get_permalink( $page_id );
 		}
 
-		return get_privacy_policy_url();
+		$url = get_privacy_policy_url();
+
+		// Polylang sans traduction de la page de WordPress : il renvoie une
+		// adresse vide. On garde alors la page dans sa langue d'origine
+		// (valeur brute de l'option, avant le filtre de Polylang).
+		if ( '' === $url ) {
+			$options = wp_load_alloptions();
+			$page_id = isset( $options['wp_page_for_privacy_policy'] ) ? (int) $options['wp_page_for_privacy_policy'] : 0;
+
+			if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
+				$url = (string) get_permalink( $page_id );
+			}
+		}
+
+		return $url;
 	}
 
 	public function register() {
@@ -209,6 +223,7 @@ final class Settings {
 			<?php if ( delete_transient( self::RECONSENT_ACTION . '_' . get_current_user_id() ) ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'New configuration version: the banner will show again for every visitor. Clear the page cache if the site uses one.', 'mrz-cookies-exp' ); ?></p></div>
 			<?php endif; ?>
+			<?php $this->render_consistency_notice(); ?>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( 'mrzco' );
@@ -282,6 +297,25 @@ final class Settings {
 			<?php submit_button( __( 'Analyze the homepage', 'mrz-cookies-exp' ), 'secondary', 'mrzco-scan', false ); ?>
 		</form>
 		<?php
+	}
+
+	/**
+	 * Réglages incohérents : GTM sans service (aucun bandeau, donc aucun
+	 * consentement possible) ou services sans GTM (rien ne charge les balises).
+	 */
+	private function render_consistency_notice() {
+		$settings = self::get();
+		$message  = '';
+
+		if ( $settings['gtm_id'] && ! $settings['services'] ) {
+			$message = __( 'A Google Tag Manager container is set, but no service is checked: the banner is not shown, so visitors can never give their consent. Check the services used on the site.', 'mrz-cookies-exp' );
+		} elseif ( ! $settings['gtm_id'] && $settings['services'] ) {
+			$message = __( 'Services are checked, but no Google Tag Manager container is set: the banner asks for consent, but nothing loads the tags. Enter the container ID.', 'mrz-cookies-exp' );
+		}
+
+		if ( $message ) {
+			echo '<div class="notice notice-warning"><p>' . esc_html( $message ) . '</p></div>';
+		}
 	}
 
 	/**
