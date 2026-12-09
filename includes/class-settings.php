@@ -111,10 +111,10 @@ final class Settings {
 		}
 
 		$texts = array(
-			'title' => __( 'Your choice regarding cookies', 'mrz-cookies-exp' ),
+			'title' => __( 'Shall we talk cookies?', 'mrz-cookies-exp' ),
 			'text'  => sprintf(
 				/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
-				__( 'With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time.', 'mrz-cookies-exp' ),
+				__( 'With your consent, we would like to use a few cookies for %s. Nothing is set without your go-ahead, and you can change your mind at any time. Sounds good?', 'mrz-cookies-exp' ),
 				wp_sprintf_l( '%l', $purposes )
 			),
 		);

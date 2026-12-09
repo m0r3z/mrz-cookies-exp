@@ -105,8 +105,8 @@
 
 	// Position choisie dans les réglages → mise en page de la librairie.
 	var layouts = {
-		'bottom-left': { layout: 'box', position: 'bottom left' },
-		center: { layout: 'box', position: 'middle center' },
+		'bottom-left': { layout: 'box inline', position: 'bottom left' },
+		center: { layout: 'box inline', position: 'middle center' },
 		bar: { layout: 'bar', position: 'bottom' },
 	};
 

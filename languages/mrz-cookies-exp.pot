@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T14:45:20+00:00\n"
+"POT-Creation-Date: 2026-12-09T14:47:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mrz-cookies-exp\n"
@@ -244,13 +244,13 @@ msgid "These cookies help us measure the performance of our ads and show you rel
 msgstr ""
 
 #: includes/class-settings.php:114
-msgid "Your choice regarding cookies"
+msgid "Shall we talk cookies?"
 msgstr ""
 
 #. translators: %s: list of purposes, e.g. "audience measurement and advertising".
 #: includes/class-settings.php:117
 #, php-format
-msgid "With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time."
+msgid "With your consent, we would like to use a few cookies for %s. Nothing is set without your go-ahead, and you can change your mind at any time. Sounds good?"
 msgstr ""
 
 #: includes/class-settings.php:162

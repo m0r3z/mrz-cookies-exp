@@ -55,16 +55,6 @@ msgstr "Ces cookies sont indispensables au fonctionnement du site : vos choix en
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
-#: includes/class-settings.php:114
-msgid "Your choice regarding cookies"
-msgstr "Vos choix en matière de cookies"
-
-#. translators: %s: list of purposes, e.g. "audience measurement and advertising".
-#: includes/class-settings.php:117
-#, php-format
-msgid "With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time."
-msgstr "Avec votre accord, nous utilisons des cookies pour %s. Vous pouvez les accepter, les refuser ou choisir par finalité, et changer d’avis à tout moment."
-
 #: includes/class-frontend.php:286
 #: includes/class-frontend.php:294
 msgid "Accept all"
@@ -470,3 +460,13 @@ msgstr "Assombrir la page derrière le bandeau jusqu’au choix du visiteur"
 #: includes/class-settings.php:514
 msgid "With the darkened background, the page cannot be used until the visitor chooses. Refusing stays as easy as accepting."
 msgstr "Avec le fond assombri, la page n’est pas utilisable avant le choix du visiteur. Refuser reste aussi simple qu’accepter."
+
+#: includes/class-settings.php:114
+msgid "Shall we talk cookies?"
+msgstr "On parle cookies ?"
+
+#. translators: %s: list of purposes, e.g. "audience measurement and advertising".
+#: includes/class-settings.php:117
+#, php-format
+msgid "With your consent, we would like to use a few cookies for %s. Nothing is set without your go-ahead, and you can change your mind at any time. Sounds good?"
+msgstr "Avec votre accord, on aimerait utiliser quelques cookies pour %s. Rien n’est déposé sans votre feu vert, et vous pouvez changer d’avis à tout moment. Ça vous va ?"

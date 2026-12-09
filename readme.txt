@@ -30,6 +30,10 @@ The banner is built on the open source [cookieconsent](https://github.com/orestb
 * Reopen the preferences with a menu link to `#mrzco`, any element with the `mrzco-open` class, or the `[mrzco_manage]` shortcode.
 * JavaScript API: `window.mrzCookies.has( 'analytics' )`, `window.mrzCookies.onChange( callback )` and the `mrzco:change` event on `document`.
 * Tracker detection: known tracking plugins and other consent banners, plus an analysis of the homepage HTML (another Google Tag Manager, gtag.js, Meta Pixel, another default consent state) on each save or on demand. Logged-in administrators also get a console warning and an admin bar alert when Google Tag Manager loads before the default consent state.
+* Minimal design: plain background, no shadow, the theme's font, three identical buttons (outlined by default).
+* Layout: box at the bottom left, box in the middle of the screen or bar along the bottom, with an optional darkened background.
+* Editable banner title and text (empty fields keep the translated default text), translatable with Polylang.
+* "View the banner" button in the settings to preview it, even after making your own choice.
 * Button colors in the settings, or with the `--mrzco-button-bg` and `--mrzco-button-color` CSS variables.
 * Proof of consent: each choice is recorded in the site's database (random identifier, date, configuration version, choice per purpose, page address without parameters), with no IP address or browser data. Kept 12 months, then deleted automatically. CSV export in the settings.
 * Works with page caching: everything is decided in the browser. Scripts are excluded from WP Rocket's "Delay JavaScript execution".
@@ -57,4 +61,4 @@ Development happens publicly on GitHub: https://github.com/m0r3z/mrz-cookies-exp
 == Changelog ==
 
 = 1.0.0 =
-* Initial release: consent banner, Google Consent Mode v2 (advanced mode by default), Google Tag Manager loading, tracker detection, proof of consent with CSV export, `[mrzco_cookies]` and `[mrzco_manage]` shortcodes.
+* Initial release: consent banner with editable texts and three layouts, Google Consent Mode v2 (advanced mode by default), Google Tag Manager loading, tracker detection, proof of consent with CSV export, `[mrzco_cookies]` and `[mrzco_manage]` shortcodes.
