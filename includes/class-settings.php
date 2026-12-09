@@ -39,6 +39,8 @@ final class Settings {
 			'privacy_page' => 0,
 			'button_bg'    => '',
 			'button_color' => '',
+			'banner_title' => '',
+			'banner_text'  => '',
 			'revision'     => 1,
 		);
 	}
@@ -89,7 +91,67 @@ final class Settings {
 		return $url;
 	}
 
+	/**
+	 * Titre et texte du premier écran du bandeau : ceux saisis dans les
+	 * réglages (traduits par Polylang s'il est actif), sinon les textes par
+	 * défaut, traduits selon la langue du site.
+	 *
+	 * @param bool $default Vrai pour les textes par défaut seulement.
+	 * @return array Clés title et text, en texte brut.
+	 */
+	public static function banner_texts( $default = false ) {
+		$settings = self::get();
+		$labels   = Services::categories();
+		$purposes = array();
+
+		foreach ( array_keys( Services::active_categories( $settings['services'] ) ) as $category ) {
+			$purposes[] = $labels[ $category ]['purpose'];
+		}
+
+		$texts = array(
+			'title' => __( 'Your choice regarding cookies', 'mrz-cookies-exp' ),
+			'text'  => sprintf(
+				/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
+				__( 'With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time.', 'mrz-cookies-exp' ),
+				wp_sprintf_l( '%l', $purposes )
+			),
+		);
+
+		if ( $default ) {
+			return $texts;
+		}
+
+		foreach ( array( 'title' => 'banner_title', 'text' => 'banner_text' ) as $key => $option ) {
+			if ( '' !== $settings[ $option ] ) {
+				$texts[ $key ] = function_exists( 'pll__' ) ? pll__( $settings[ $option ] ) : $settings[ $option ];
+			}
+		}
+
+		return $texts;
+	}
+
+	/**
+	 * Polylang : les textes saisis apparaissent dans Langues > Traductions
+	 * des chaînes, pour être traduits dans chaque langue.
+	 */
+	public function register_polylang_strings() {
+		if ( ! function_exists( 'pll_register_string' ) ) {
+			return;
+		}
+
+		$settings = self::get();
+
+		if ( '' !== $settings['banner_title'] ) {
+			pll_register_string( 'mrzco_banner_title', $settings['banner_title'], 'MRZ Cookies Exp' );
+		}
+
+		if ( '' !== $settings['banner_text'] ) {
+			pll_register_string( 'mrzco_banner_text', $settings['banner_text'], 'MRZ Cookies Exp', true );
+		}
+	}
+
 	public function register() {
+		add_action( 'init', array( $this, 'register_polylang_strings' ) );
 		add_action( 'admin_init', array( $this, 'register_setting' ) );
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
@@ -139,6 +201,8 @@ final class Settings {
 		add_settings_field( 'mrzco_services', __( 'Services used on the site', 'mrz-cookies-exp' ), array( $this, 'field_services' ), self::PAGE, 'mrzco_tracking' );
 		add_settings_field( 'mrzco_consent_mode', __( 'Consent Mode', 'mrz-cookies-exp' ), array( $this, 'field_consent_mode' ), self::PAGE, 'mrzco_tracking' );
 		add_settings_field( 'mrzco_preview', __( 'Preview', 'mrz-cookies-exp' ), array( $this, 'field_preview' ), self::PAGE, 'mrzco_banner' );
+		add_settings_field( 'mrzco_banner_title', __( 'Banner title', 'mrz-cookies-exp' ), array( $this, 'field_banner_title' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_title' ) );
+		add_settings_field( 'mrzco_banner_text', __( 'Banner text', 'mrz-cookies-exp' ), array( $this, 'field_banner_text' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_text' ) );
 		add_settings_field( 'mrzco_privacy_page', __( 'Privacy policy page', 'mrz-cookies-exp' ), array( $this, 'field_privacy_page' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_privacy_page' ) );
 		add_settings_field( 'mrzco_button_bg', __( 'Button background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg' ) );
 		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color' ) );
@@ -171,6 +235,9 @@ final class Settings {
 		$clean['services']     = $services;
 		$clean['consent_mode'] = ( isset( $input['consent_mode'] ) && 'basic' === $input['consent_mode'] ) ? 'basic' : 'advanced';
 		$clean['privacy_page'] = isset( $input['privacy_page'] ) ? absint( $input['privacy_page'] ) : 0;
+
+		$clean['banner_title'] = isset( $input['banner_title'] ) ? sanitize_text_field( $input['banner_title'] ) : '';
+		$clean['banner_text']  = isset( $input['banner_text'] ) ? sanitize_textarea_field( $input['banner_text'] ) : '';
 
 		foreach ( array( 'button_bg', 'button_color' ) as $key ) {
 			$color         = isset( $input[ $key ] ) ? sanitize_hex_color( $input[ $key ] ) : '';
@@ -406,6 +473,27 @@ final class Settings {
 			<a class="button" href="<?php echo esc_url( add_query_arg( 'mrzco-preview', '1', home_url( '/' ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View the banner', 'mrz-cookies-exp' ); ?></a>
 		</p>
 		<p class="description"><?php esc_html_e( 'Opens the homepage in a new tab with the banner shown, even if you have already made your choice. Save your changes first.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_banner_title() {
+		?>
+		<input type="text" id="mrzco_banner_title" name="<?php echo esc_attr( self::OPTION ); ?>[banner_title]" value="<?php echo esc_attr( self::get()['banner_title'] ); ?>" placeholder="<?php echo esc_attr( self::banner_texts( true )['title'] ); ?>" class="regular-text" />
+		<?php
+	}
+
+	public function field_banner_text() {
+		?>
+		<textarea id="mrzco_banner_text" name="<?php echo esc_attr( self::OPTION ); ?>[banner_text]" rows="4" class="large-text" placeholder="<?php echo esc_attr( self::banner_texts( true )['text'] ); ?>"><?php echo esc_textarea( self::get()['banner_text'] ); ?></textarea>
+		<p class="description">
+			<?php
+			esc_html_e( 'Leave empty to keep the default text, translated in the language of the site.', 'mrz-cookies-exp' );
+			if ( function_exists( 'pll_register_string' ) ) {
+				echo ' ';
+				esc_html_e( 'With Polylang, translate your texts in Languages > Translations.', 'mrz-cookies-exp' );
+			}
+			?>
+		</p>
 		<?php
 	}
 

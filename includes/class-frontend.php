@@ -231,7 +231,7 @@ JS;
 	 */
 	private function banner_config( $categories, $settings ) {
 		$labels       = Services::categories();
-		$purposes     = array();
+		$banner       = Settings::banner_texts();
 		$sections     = array(
 			array(
 				'description' => esc_html__( 'Choose for each purpose whether you accept cookies. Your choice is kept for 6 months, and you can change it at any time.', 'mrz-cookies-exp' ),
@@ -257,7 +257,6 @@ JS;
 				$cookies = array_merge( $cookies, $service['cookies'] );
 			}
 
-			$purposes[] = $labels[ $category ]['purpose'];
 			$sections[] = array(
 				'title'          => esc_html( $labels[ $category ]['title'] ),
 				'description'    => esc_html( sprintf( $labels[ $category ]['description'], wp_sprintf_l( '%l', $service_labels ) ) ),
@@ -280,14 +279,8 @@ JS;
 			'language'   => strtolower( substr( determine_locale(), 0, 2 ) ),
 			'texts'      => array(
 				'consentModal'     => array(
-					'title'              => esc_html__( 'Your choice regarding cookies', 'mrz-cookies-exp' ),
-					'description'        => esc_html(
-						sprintf(
-							/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
-							__( 'With your consent, we use cookies for %s. You can accept them, refuse them or choose by purpose, and change your mind at any time.', 'mrz-cookies-exp' ),
-							wp_sprintf_l( '%l', $purposes )
-						)
-					),
+					'title'              => esc_html( $banner['title'] ),
+					'description'        => nl2br( esc_html( $banner['text'] ) ),
 					'acceptAllBtn'       => esc_html__( 'Accept all', 'mrz-cookies-exp' ),
 					'acceptNecessaryBtn' => esc_html__( 'Reject all', 'mrz-cookies-exp' ),
 					'showPreferencesBtn' => esc_html__( 'Customize', 'mrz-cookies-exp' ),
