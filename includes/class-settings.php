@@ -37,8 +37,12 @@ final class Settings {
 			'services'     => array(),
 			'consent_mode' => 'advanced',
 			'privacy_page' => 0,
+			'banner_bg'    => '',
+			'banner_color' => '',
 			'button_bg'    => '',
 			'button_color' => '',
+			'button_style' => 'outline',
+			'radius'       => 0,
 			'banner_title' => '',
 			'banner_text'  => '',
 			'position'     => 'bottom-left',
@@ -222,8 +226,12 @@ final class Settings {
 		add_settings_field( 'mrzco_banner_title', __( 'Banner title', 'mrz-cookies-exp' ), array( $this, 'field_banner_title' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_title' ) );
 		add_settings_field( 'mrzco_banner_text', __( 'Banner text', 'mrz-cookies-exp' ), array( $this, 'field_banner_text' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_text' ) );
 		add_settings_field( 'mrzco_privacy_page', __( 'Privacy policy page', 'mrz-cookies-exp' ), array( $this, 'field_privacy_page' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_privacy_page' ) );
-		add_settings_field( 'mrzco_button_bg', __( 'Button background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg' ) );
-		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color' ) );
+		add_settings_field( 'mrzco_banner_bg', __( 'Banner background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_bg', 'key' => 'banner_bg', 'description' => __( 'Empty: the background color of a block theme, otherwise white.', 'mrz-cookies-exp' ) ) );
+		add_settings_field( 'mrzco_banner_color', __( 'Banner text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_color', 'key' => 'banner_color', 'description' => __( 'Empty: the text color of a block theme, otherwise dark gray.', 'mrz-cookies-exp' ) ) );
+		add_settings_field( 'mrzco_button_style', __( 'Button style', 'mrz-cookies-exp' ), array( $this, 'field_button_style' ), self::PAGE, 'mrzco_banner' );
+		add_settings_field( 'mrzco_button_bg', __( 'Button color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg', 'description' => __( 'Background of filled buttons, outline and text of outlined buttons. Empty: the banner text color.', 'mrz-cookies-exp' ) ) );
+		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color', 'description' => __( 'Text of filled buttons, and of outlined buttons on hover. Empty: the banner background color.', 'mrz-cookies-exp' ) ) );
+		add_settings_field( 'mrzco_radius', __( 'Corner radius', 'mrz-cookies-exp' ), array( $this, 'field_radius' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_radius' ) );
 		add_settings_field( 'mrzco_reconsent', __( 'Visitor consent', 'mrz-cookies-exp' ), array( $this, 'field_reconsent' ), self::PAGE, 'mrzco_banner' );
 	}
 
@@ -260,7 +268,10 @@ final class Settings {
 		$clean['banner_title'] = isset( $input['banner_title'] ) ? sanitize_text_field( $input['banner_title'] ) : '';
 		$clean['banner_text']  = isset( $input['banner_text'] ) ? sanitize_textarea_field( $input['banner_text'] ) : '';
 
-		foreach ( array( 'button_bg', 'button_color' ) as $key ) {
+		$clean['button_style'] = ( isset( $input['button_style'] ) && 'filled' === $input['button_style'] ) ? 'filled' : 'outline';
+		$clean['radius']       = isset( $input['radius'] ) ? min( 100, absint( $input['radius'] ) ) : 0;
+
+		foreach ( array( 'banner_bg', 'banner_color', 'button_bg', 'button_color' ) as $key ) {
 			$color         = isset( $input[ $key ] ) ? sanitize_hex_color( $input[ $key ] ) : '';
 			$clean[ $key ] = $color ? $color : '';
 		}
@@ -555,6 +566,34 @@ final class Settings {
 		$value = self::get()[ $key ];
 		?>
 		<input type="text" id="mrzco_<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $value ); ?>" class="mrzco-color" />
+		<?php if ( ! empty( $args['description'] ) ) : ?>
+			<p class="description"><?php echo esc_html( $args['description'] ); ?></p>
+		<?php endif; ?>
+		<?php
+	}
+
+	public function field_button_style() {
+		$value = self::get()['button_style'];
+		?>
+		<fieldset>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Button style', 'mrz-cookies-exp' ); ?></legend>
+			<label>
+				<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[button_style]" value="outline" <?php checked( 'outline', $value ); ?> />
+				<?php esc_html_e( 'Outlined', 'mrz-cookies-exp' ); ?>
+			</label><br />
+			<label>
+				<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[button_style]" value="filled" <?php checked( 'filled', $value ); ?> />
+				<?php esc_html_e( 'Filled', 'mrz-cookies-exp' ); ?>
+			</label>
+		</fieldset>
+		<p class="description"><?php esc_html_e( 'The three buttons always share the same style.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_radius() {
+		?>
+		<input type="number" id="mrzco_radius" name="<?php echo esc_attr( self::OPTION ); ?>[radius]" value="<?php echo esc_attr( (string) (int) self::get()['radius'] ); ?>" min="0" max="100" step="1" class="small-text" /> px
+		<p class="description"><?php esc_html_e( '0 for square corners. A high value (50 or more) gives pill-shaped buttons; the banner itself stays at 16 px at most.', 'mrz-cookies-exp' ); ?></p>
 		<?php
 	}
 

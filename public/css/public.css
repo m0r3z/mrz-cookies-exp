@@ -1,25 +1,43 @@
 /*
  * MRZ Cookies Exp : habillage épuré de la librairie cookieconsent.
  *
- * Fond uni, sans ombre ni arrondi, police du thème. Les trois boutons
- * (tout accepter, tout refuser, personnaliser) sont identiques : simple
- * contour par défaut, ou remplis avec les couleurs des réglages
- * (--mrzco-button-bg et --mrzco-button-color, réglables aussi par le thème).
+ * Fond uni, sans ombre, police du thème. Les trois boutons (tout accepter,
+ * tout refuser, personnaliser) sont toujours identiques.
+ *
+ * Variables réglables (réglages du plugin, ou CSS du thème) :
+ * --mrzco-banner-bg, --mrzco-banner-color : fond et texte du bandeau ;
+ *   par défaut la palette d'un thème en blocs (base, contrast), sinon neutre ;
+ * --mrzco-button-bg : couleur des boutons (fond plein, ou contour et texte) ;
+ * --mrzco-button-color : texte des boutons pleins et des contours au survol ;
+ * --mrzco-radius : arrondi des angles (0 par défaut).
  */
 #cc-main {
-	--cc-font-family: inherit;
-	--cc-modal-border-radius: 0;
-	--cc-btn-border-radius: 0;
-	--cc-link-color: inherit;
-	--cc-footer-bg: var(--cc-bg);
-	--cc-footer-border-color: var(--cc-separator-border-color);
+	--mrzco-bg: var(--mrzco-banner-bg, var(--wp--preset--color--base, #fff));
+	--mrzco-fg: var(--mrzco-banner-color, var(--wp--preset--color--contrast, #2c2f31));
+	--mrzco-accent: var(--mrzco-button-bg, var(--mrzco-fg));
+	--mrzco-on-accent: var(--mrzco-button-color, var(--mrzco-bg));
+	--mrzco-line: color-mix(in srgb, var(--mrzco-fg) 15%, transparent);
 
-	--cc-btn-primary-bg: var(--mrzco-button-bg, transparent);
-	--cc-btn-primary-color: var(--mrzco-button-color, var(--cc-primary-color));
-	--cc-btn-primary-border-color: var(--mrzco-button-bg, var(--cc-primary-color));
-	--cc-btn-primary-hover-bg: var(--mrzco-button-bg, var(--cc-primary-color));
-	--cc-btn-primary-hover-color: var(--mrzco-button-color, var(--cc-bg));
-	--cc-btn-primary-hover-border-color: var(--cc-btn-primary-border-color);
+	--cc-font-family: inherit;
+	--cc-bg: var(--mrzco-bg);
+	--cc-primary-color: var(--mrzco-fg);
+	--cc-secondary-color: color-mix(in srgb, var(--mrzco-fg) 80%, transparent);
+	--cc-link-color: inherit;
+	--cc-separator-border-color: var(--mrzco-line);
+	--cc-footer-bg: var(--mrzco-bg);
+	--cc-footer-color: var(--cc-secondary-color);
+	--cc-footer-border-color: var(--mrzco-line);
+	--mrzco-box-radius: min(var(--mrzco-radius, 0px), 16px);
+	--cc-modal-border-radius: var(--mrzco-box-radius);
+	--cc-btn-border-radius: var(--mrzco-radius, 0px);
+
+	/* Contour par défaut ; style « plein » : --mrzco-button-fill et --mrzco-button-text. */
+	--cc-btn-primary-bg: var(--mrzco-button-fill, transparent);
+	--cc-btn-primary-color: var(--mrzco-button-text, var(--mrzco-accent));
+	--cc-btn-primary-border-color: var(--mrzco-accent);
+	--cc-btn-primary-hover-bg: var(--mrzco-accent);
+	--cc-btn-primary-hover-color: var(--mrzco-on-accent);
+	--cc-btn-primary-hover-border-color: var(--mrzco-accent);
 
 	--cc-btn-secondary-bg: var(--cc-btn-primary-bg);
 	--cc-btn-secondary-color: var(--cc-btn-primary-color);
@@ -28,37 +46,46 @@
 	--cc-btn-secondary-hover-color: var(--cc-btn-primary-hover-color);
 	--cc-btn-secondary-hover-border-color: var(--cc-btn-primary-hover-border-color);
 
-	--cc-toggle-on-bg: var(--mrzco-button-bg, var(--cc-primary-color));
+	--cc-toggle-on-bg: var(--mrzco-accent);
+	--cc-toggle-on-knob-bg: var(--mrzco-bg);
 
 	/* Préférences : finalités à plat, séparées par un filet. */
 	--cc-cookie-category-block-bg: transparent;
 	--cc-cookie-category-block-hover-bg: transparent;
-	--cc-section-category-border: var(--cc-separator-border-color);
-}
-
-#cc-main .pm__section--toggle {
-	border-radius: 0;
-	border: 0;
-	border-bottom: 1px solid var(--cc-separator-border-color);
+	--cc-cookie-category-block-border: var(--mrzco-line);
+	--cc-section-category-border: var(--mrzco-line);
 }
 
 #cc-main .cm,
 #cc-main .pm {
 	box-shadow: none;
-	border: 1px solid var(--cc-separator-border-color);
+	border: 1px solid var(--mrzco-line);
 }
 
-#cc-main .cm__btn {
+#cc-main .cm__btn,
+#cc-main .pm__btn {
 	border-width: 1px;
 }
 
+#cc-main .pm__section--toggle {
+	border-radius: var(--mrzco-box-radius);
+	border: 1px solid var(--mrzco-line);
+}
+
 /* Croix de fermeture neutre : elle vaut refus, sans ressembler à un quatrième bouton. */
-#cc-main .cm__btn--close {
+#cc-main .cm__btn--close,
+#cc-main .pm__close-btn {
 	background: transparent;
-	border-color: var(--cc-separator-border-color);
+	border-color: var(--mrzco-line);
+}
+
+#cc-main .cm__btn--close {
+	border-bottom-left-radius: var(--mrzco-box-radius);
 }
 
 #cc-main .cm__btn--close svg,
-#cc-main .cm__btn--close:hover svg {
-	stroke: var(--cc-primary-color);
+#cc-main .cm__btn--close:hover svg,
+#cc-main .pm__close-btn svg,
+#cc-main .pm__close-btn:hover svg {
+	stroke: var(--mrzco-fg);
 }

@@ -34,7 +34,7 @@ The banner is built on the open source [cookieconsent](https://github.com/orestb
 * Layout: box at the bottom left, box in the middle of the screen or bar along the bottom, with an optional darkened background.
 * Editable banner title and text (empty fields keep the translated default text), translatable with Polylang.
 * "View the banner" button in the settings to preview it, even after making your own choice.
-* Button colors in the settings, or with the `--mrzco-button-bg` and `--mrzco-button-color` CSS variables.
+* Style settings: banner background and text colors (by default the palette of a block theme), button color and text color, outlined or filled buttons, corner radius. Also available as CSS variables for the theme: `--mrzco-banner-bg`, `--mrzco-banner-color`, `--mrzco-button-bg`, `--mrzco-button-color`, `--mrzco-radius`.
 * Proof of consent: each choice is recorded in the site's database (random identifier, date, configuration version, choice per purpose, page address without parameters), with no IP address or browser data. Kept 12 months, then deleted automatically. CSV export in the settings.
 * Works with page caching: everything is decided in the browser. Scripts are excluded from WP Rocket's "Delay JavaScript execution".
 

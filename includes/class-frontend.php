@@ -200,12 +200,20 @@ JS;
 		wp_enqueue_style( 'mrz-cookies-exp-cookieconsent', MRZCO_URL . 'assets/vendor/cookieconsent/cookieconsent.css', array(), '3.3.0' );
 		wp_enqueue_style( 'mrz-cookies-exp', MRZCO_URL . 'public/css/public.css', array( 'mrz-cookies-exp-cookieconsent' ), MRZCO_VERSION );
 
+		// Réglages du bandeau en variables CSS. Un réglage vide laisse la
+		// valeur par défaut (palette d'un thème en blocs, ou neutre).
 		$colors = array();
-		if ( $settings['button_bg'] ) {
-			$colors[] = '--mrzco-button-bg:' . $settings['button_bg'];
+		foreach ( array( 'banner_bg', 'banner_color', 'button_bg', 'button_color' ) as $key ) {
+			if ( $settings[ $key ] ) {
+				$colors[] = '--mrzco-' . str_replace( '_', '-', $key ) . ':' . $settings[ $key ];
+			}
 		}
-		if ( $settings['button_color'] ) {
-			$colors[] = '--mrzco-button-color:' . $settings['button_color'];
+		if ( (int) $settings['radius'] ) {
+			$colors[] = '--mrzco-radius:' . (int) $settings['radius'] . 'px';
+		}
+		// Boutons pleins : posé sur #cc-main, où --mrzco-accent est défini.
+		if ( 'filled' === $settings['button_style'] ) {
+			wp_add_inline_style( 'mrz-cookies-exp', '#cc-main{--mrzco-button-fill:var(--mrzco-accent);--mrzco-button-text:var(--mrzco-on-accent)}' );
 		}
 		if ( $colors ) {
 			wp_add_inline_style( 'mrz-cookies-exp', ':root{' . implode( ';', $colors ) . '}' );
