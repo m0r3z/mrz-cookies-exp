@@ -8,7 +8,7 @@
  * --mrzco-banner-bg, --mrzco-banner-color : fond et texte du bandeau ;
  *   par défaut la palette d'un thème en blocs (base, contrast), sinon neutre ;
  * --mrzco-button-bg : couleur des boutons (fond plein, ou contour et texte) ;
- * --mrzco-button-color : texte des boutons pleins et des contours au survol ;
+ * --mrzco-button-color : texte des boutons pleins ;
  * --mrzco-radius : arrondi des angles (0 par défaut).
  */
 #cc-main {
@@ -35,9 +35,10 @@
 	--cc-btn-primary-bg: var(--mrzco-button-fill, transparent);
 	--cc-btn-primary-color: var(--mrzco-button-text, var(--mrzco-accent));
 	--cc-btn-primary-border-color: var(--mrzco-accent);
-	--cc-btn-primary-hover-bg: var(--mrzco-accent);
-	--cc-btn-primary-hover-color: var(--mrzco-on-accent);
-	--cc-btn-primary-hover-border-color: var(--mrzco-accent);
+	/* Survol : mêmes couleurs, seule l'opacité change (voir plus bas). */
+	--cc-btn-primary-hover-bg: var(--cc-btn-primary-bg);
+	--cc-btn-primary-hover-color: var(--cc-btn-primary-color);
+	--cc-btn-primary-hover-border-color: var(--cc-btn-primary-border-color);
 
 	--cc-btn-secondary-bg: var(--cc-btn-primary-bg);
 	--cc-btn-secondary-color: var(--cc-btn-primary-color);
@@ -65,6 +66,12 @@
 #cc-main .cm__btn,
 #cc-main .pm__btn {
 	border-width: 1px;
+	transition: opacity 0.15s;
+}
+
+#cc-main .cm__btn:hover,
+#cc-main .pm__btn:hover {
+	opacity: 0.75;
 }
 
 #cc-main .pm__section--toggle {
@@ -81,6 +88,7 @@
 
 #cc-main .cm__btn--close {
 	border-bottom-left-radius: var(--mrzco-box-radius);
+	opacity: 1;
 }
 
 #cc-main .cm__btn--close svg,

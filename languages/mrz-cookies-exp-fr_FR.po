@@ -496,10 +496,6 @@ msgstr "Couleur des boutons"
 msgid "Background of filled buttons, outline and text of outlined buttons. Empty: the banner text color."
 msgstr "Fond des boutons pleins, contour et texte des boutons en contour. Vide : la couleur du texte du bandeau."
 
-#: includes/class-settings.php:233
-msgid "Text of filled buttons, and of outlined buttons on hover. Empty: the banner background color."
-msgstr "Texte des boutons pleins, et des boutons en contour au survol. Vide : la couleur de fond du bandeau."
-
 #: includes/class-settings.php:234
 msgid "Corner radius"
 msgstr "Arrondi des angles"
@@ -519,3 +515,7 @@ msgstr "Les trois boutons ont toujours le même style."
 #: includes/class-settings.php:596
 msgid "0 for square corners. A high value (50 or more) gives pill-shaped buttons; the banner itself stays at 16 px at most."
 msgstr "0 pour des angles droits. Une valeur élevée (50 ou plus) donne des boutons en pilule ; le bandeau lui-même reste à 16 px au maximum."
+
+#: includes/class-settings.php:233
+msgid "Text of filled buttons. Empty: the banner background color."
+msgstr "Texte des boutons pleins. Vide : la couleur de fond du bandeau."
