@@ -133,11 +133,12 @@
 		},
 		onFirstConsent: onChoice,
 		onChange: onChoice,
+	} ).then( function () {
+		// run() est asynchrone : afficher l'aperçu une fois la librairie prête.
+		if ( preview ) {
+			CookieConsent.show( true );
+		}
 	} );
-
-	if ( preview ) {
-		CookieConsent.show( true );
-	}
 
 	// API pour les autres scripts (MRZ Maps, templates GTM…).
 	window.mrzCookies = {
