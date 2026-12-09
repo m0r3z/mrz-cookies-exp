@@ -45,8 +45,10 @@ final class Settings {
 			'radius'       => 0,
 			'banner_title' => '',
 			'banner_text'  => '',
-			'position'     => 'bottom-left',
-			'overlay'      => false,
+			'position'      => 'bottom-left',
+			'overlay'       => false,
+			'blur'          => false,
+			'overlay_color' => '',
 			'revision'     => 1,
 		);
 	}
@@ -168,6 +170,7 @@ final class Settings {
 			'bottom-left' => __( 'Box at the bottom left', 'mrz-cookies-exp' ),
 			'center'      => __( 'Box in the middle of the screen', 'mrz-cookies-exp' ),
 			'bar'         => __( 'Bar along the bottom of the screen', 'mrz-cookies-exp' ),
+			'compact'     => __( 'Compact floating bar, text and buttons on one line', 'mrz-cookies-exp' ),
 		);
 	}
 
@@ -223,6 +226,7 @@ final class Settings {
 		add_settings_field( 'mrzco_consent_mode', __( 'Consent Mode', 'mrz-cookies-exp' ), array( $this, 'field_consent_mode' ), self::PAGE, 'mrzco_tracking' );
 		add_settings_field( 'mrzco_preview', __( 'Preview', 'mrz-cookies-exp' ), array( $this, 'field_preview' ), self::PAGE, 'mrzco_banner' );
 		add_settings_field( 'mrzco_position', __( 'Position', 'mrz-cookies-exp' ), array( $this, 'field_position' ), self::PAGE, 'mrzco_banner' );
+		add_settings_field( 'mrzco_overlay_color', __( 'Background behind the banner', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_overlay_color', 'key' => 'overlay_color', 'description' => __( 'With the darkened background only. Empty: black, lighter when the page is blurred.', 'mrz-cookies-exp' ) ) );
 		add_settings_field( 'mrzco_banner_title', __( 'Banner title', 'mrz-cookies-exp' ), array( $this, 'field_banner_title' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_title' ) );
 		add_settings_field( 'mrzco_banner_text', __( 'Banner text', 'mrz-cookies-exp' ), array( $this, 'field_banner_text' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_text' ) );
 		add_settings_field( 'mrzco_privacy_page', __( 'Privacy policy page', 'mrz-cookies-exp' ), array( $this, 'field_privacy_page' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_privacy_page' ) );
@@ -264,6 +268,7 @@ final class Settings {
 
 		$clean['position'] = ( isset( $input['position'] ) && array_key_exists( $input['position'], self::positions() ) ) ? $input['position'] : 'bottom-left';
 		$clean['overlay']  = ! empty( $input['overlay'] );
+		$clean['blur']     = ! empty( $input['blur'] );
 
 		$clean['banner_title'] = isset( $input['banner_title'] ) ? sanitize_text_field( $input['banner_title'] ) : '';
 		$clean['banner_text']  = isset( $input['banner_text'] ) ? sanitize_textarea_field( $input['banner_text'] ) : '';
@@ -271,7 +276,7 @@ final class Settings {
 		$clean['button_style'] = ( isset( $input['button_style'] ) && 'filled' === $input['button_style'] ) ? 'filled' : 'outline';
 		$clean['radius']       = isset( $input['radius'] ) ? min( 100, absint( $input['radius'] ) ) : 0;
 
-		foreach ( array( 'banner_bg', 'banner_color', 'button_bg', 'button_color' ) as $key ) {
+		foreach ( array( 'banner_bg', 'banner_color', 'button_bg', 'button_color', 'overlay_color' ) as $key ) {
 			$color         = isset( $input[ $key ] ) ? sanitize_hex_color( $input[ $key ] ) : '';
 			$clean[ $key ] = $color ? $color : '';
 		}
@@ -522,6 +527,10 @@ final class Settings {
 			<label>
 				<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[overlay]" value="1" <?php checked( $settings['overlay'] ); ?> />
 				<?php esc_html_e( 'Darken the page behind the banner until the visitor chooses', 'mrz-cookies-exp' ); ?>
+			</label><br />
+			<label>
+				<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[blur]" value="1" <?php checked( $settings['blur'] ); ?> />
+				<?php esc_html_e( 'Blur the page behind the banner (with the background above)', 'mrz-cookies-exp' ); ?>
 			</label>
 		</fieldset>
 		<p class="description"><?php esc_html_e( 'With the darkened background, the page cannot be used until the visitor chooses. Refusing stays as easy as accepting.', 'mrz-cookies-exp' ); ?></p>

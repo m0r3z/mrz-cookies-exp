@@ -31,7 +31,7 @@ The banner is built on the open source [cookieconsent](https://github.com/orestb
 * JavaScript API: `window.mrzCookies.has( 'analytics' )`, `window.mrzCookies.onChange( callback )` and the `mrzco:change` event on `document`.
 * Tracker detection: known tracking plugins and other consent banners, plus an analysis of the homepage HTML (another Google Tag Manager, gtag.js, Meta Pixel, another default consent state) on each save or on demand. Logged-in administrators also get a console warning and an admin bar alert when Google Tag Manager loads before the default consent state.
 * Minimal design: plain background, no shadow, the theme's font, three identical buttons (outlined by default).
-* Layout: box at the bottom left, box in the middle of the screen or bar along the bottom, with an optional darkened background.
+* Layout: box at the bottom left, box in the middle of the screen, bar along the bottom or compact floating bar, with an optional darkened and blurred background, in the color of your choice.
 * Editable banner title and text (empty fields keep the translated default text), translatable with Polylang.
 * "View the banner" button in the settings to preview it, even after making your own choice.
 * Style settings: banner background and text colors (by default the palette of a block theme), button color and text color, outlined or filled buttons, corner radius. Also available as CSS variables for the theme: `--mrzco-banner-bg`, `--mrzco-banner-color`, `--mrzco-button-bg`, `--mrzco-button-color`, `--mrzco-radius`.

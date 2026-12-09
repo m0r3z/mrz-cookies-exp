@@ -108,6 +108,7 @@
 		'bottom-left': { layout: 'box inline', position: 'bottom left' },
 		center: { layout: 'box inline', position: 'middle center' },
 		bar: { layout: 'bar', position: 'bottom' },
+		compact: { layout: 'bar inline', position: 'bottom' },
 	};
 
 	var translations = {};

@@ -208,6 +208,15 @@ JS;
 				$colors[] = '--mrzco-' . str_replace( '_', '-', $key ) . ':' . $settings[ $key ];
 			}
 		}
+		// Fond derrière le bandeau : couleur choisie en transparence, flou en option.
+		if ( $settings['overlay_color'] ) {
+			$colors[] = '--mrzco-overlay:color-mix(in srgb,' . $settings['overlay_color'] . ' 55%,transparent)';
+		} elseif ( $settings['blur'] ) {
+			$colors[] = '--mrzco-overlay:rgba(0,0,0,.3)';
+		}
+		if ( $settings['blur'] ) {
+			$colors[] = '--mrzco-blur:8px';
+		}
 		if ( (int) $settings['radius'] ) {
 			$colors[] = '--mrzco-radius:' . (int) $settings['radius'] . 'px';
 		}
