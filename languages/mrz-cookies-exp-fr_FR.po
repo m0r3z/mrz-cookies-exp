@@ -131,37 +131,37 @@ msgstr "la publicité"
 msgid "These cookies help us measure the performance of our ads and show you relevant ads on other sites. Services: %s."
 msgstr "Ces cookies nous permettent de mesurer l’efficacité de nos publicités et de vous en montrer de pertinentes sur d’autres sites. Services : %s."
 
-#: includes/class-settings.php:121
+#: includes/class-settings.php:135
 msgid "Tracking"
 msgstr "Suivi"
 
-#: includes/class-settings.php:122
+#: includes/class-settings.php:136
 msgid "Banner"
 msgstr "Bandeau"
 
-#: includes/class-settings.php:124
+#: includes/class-settings.php:138
 msgid "Google Tag Manager container ID"
 msgstr "ID du conteneur Google Tag Manager"
 
-#: includes/class-settings.php:125
-#: includes/class-settings.php:354
+#: includes/class-settings.php:139
+#: includes/class-settings.php:369
 msgid "Services used on the site"
 msgstr "Services utilisés sur le site"
 
-#: includes/class-settings.php:126
-#: includes/class-settings.php:370
+#: includes/class-settings.php:140
+#: includes/class-settings.php:385
 msgid "Consent Mode"
 msgstr "Consent Mode"
 
-#: includes/class-settings.php:127
+#: includes/class-settings.php:142
 msgid "Privacy policy page"
 msgstr "Page de politique de confidentialité"
 
-#: includes/class-settings.php:128
+#: includes/class-settings.php:143
 msgid "Button background color"
 msgstr "Couleur de fond des boutons"
 
-#: includes/class-settings.php:129
+#: includes/class-settings.php:144
 msgid "Button text color"
 msgstr "Couleur du texte des boutons"
 
@@ -169,40 +169,40 @@ msgstr "Couleur du texte des boutons"
 msgid "Configuration version"
 msgstr "Version de la configuration"
 
-#: includes/class-settings.php:150
+#: includes/class-settings.php:165
 msgid "The Google Tag Manager ID must look like GTM-XXXXXXX. The previous value was kept."
 msgstr "L’ID Google Tag Manager doit être de la forme GTM-XXXXXXX. L’ancienne valeur a été conservée."
 
-#: includes/class-settings.php:177
-#: includes/class-settings.php:178
+#: includes/class-settings.php:192
+#: includes/class-settings.php:193
 msgid "MRZ Cookies"
 msgstr "MRZ Cookies"
 
-#: includes/class-settings.php:197
+#: includes/class-settings.php:212
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/class-settings.php:346
+#: includes/class-settings.php:361
 msgid "The plugin loads the container right after the default consent state. Remove any other Google Tag Manager, Google Analytics or Meta Pixel code from the site."
 msgstr "Le plugin charge le conteneur juste après l’état de consentement par défaut. Retirez du site tout autre code Google Tag Manager, Google Analytics ou pixel Meta."
 
-#: includes/class-settings.php:362
+#: includes/class-settings.php:377
 msgid "A category without any checked service is not shown in the banner. Changing this list asks every visitor for consent again."
 msgstr "Une catégorie sans service coché n’apparaît pas dans le bandeau. Modifier cette liste redemande le consentement à tous les visiteurs."
 
-#: includes/class-settings.php:373
+#: includes/class-settings.php:388
 msgid "Basic: no Google tag fires when the visitor refuses."
 msgstr "Base : aucune balise Google ne se déclenche quand le visiteur refuse."
 
-#: includes/class-settings.php:377
+#: includes/class-settings.php:392
 msgid "Advanced: Google tags send cookieless pings when the visitor refuses (conversion modeling)."
 msgstr "Avancé : les balises Google envoient des pings sans cookie quand le visiteur refuse (modélisation des conversions)."
 
-#: includes/class-settings.php:380
+#: includes/class-settings.php:395
 msgid "Pushed to the data layer as mrzco_mode. Use the matching variant of the Google Tag Manager container."
 msgstr "Transmis au dataLayer sous le nom mrzco_mode. Utilisez la variante correspondante du conteneur Google Tag Manager."
 
-#: includes/class-settings.php:390
+#: includes/class-settings.php:418
 msgid "WordPress privacy policy page"
 msgstr "Page de confidentialité de WordPress"
 
@@ -268,7 +268,7 @@ msgstr "Retirer l’autre configuration du Consent Mode (autre bandeau, Site Kit
 
 #: includes/class-consent-log.php:222
 #: includes/class-detector.php:201
-#: includes/class-settings.php:92
+#: includes/class-settings.php:106
 msgid "Sorry, you are not allowed to do that."
 msgstr "Désolé, vous n’avez pas l’autorisation de faire cela."
 
@@ -284,47 +284,47 @@ msgstr "MRZ Cookies : un autre état de consentement par défaut a été posé a
 msgid "MRZ Cookies: Consent Mode loaded too late"
 msgstr "MRZ Cookies : Consent Mode chargé trop tard"
 
-#: includes/class-settings.php:235
+#: includes/class-settings.php:250
 msgid "Tracker detection"
 msgstr "Détection des traceurs"
 
-#: includes/class-settings.php:236
+#: includes/class-settings.php:251
 msgid "Only one source should remain: this plugin, which sets the default consent state and then loads Google Tag Manager."
 msgstr "Il ne doit rester qu’une source : ce plugin, qui pose l’état de consentement par défaut puis charge Google Tag Manager."
 
 #. translators: %s: date and time of the last analysis.
-#: includes/class-settings.php:242
+#: includes/class-settings.php:257
 #, php-format
 msgid "Last analysis of the homepage: %s."
 msgstr "Dernière analyse de l’accueil : %s."
 
-#: includes/class-settings.php:246
+#: includes/class-settings.php:261
 msgid "The homepage has not been analyzed yet."
 msgstr "L’accueil n’a pas encore été analysé."
 
 #. translators: %s: error message.
-#: includes/class-settings.php:254
+#: includes/class-settings.php:269
 #, php-format
 msgid "The homepage could not be analyzed: %s"
 msgstr "L’accueil n’a pas pu être analysé : %s"
 
-#: includes/class-settings.php:262
+#: includes/class-settings.php:277
 msgid "Source"
 msgstr "Source"
 
-#: includes/class-settings.php:263
+#: includes/class-settings.php:278
 msgid "ID"
 msgstr "ID"
 
-#: includes/class-settings.php:264
+#: includes/class-settings.php:279
 msgid "Recommended action"
 msgstr "Action conseillée"
 
-#: includes/class-settings.php:278
+#: includes/class-settings.php:293
 msgid "Nothing found: the plugin is the only source."
 msgstr "Rien trouvé : le plugin est la seule source."
 
-#: includes/class-settings.php:283
+#: includes/class-settings.php:298
 msgid "Analyze the homepage"
 msgstr "Analyser l’accueil"
 
@@ -348,25 +348,25 @@ msgstr "Identifiant du consentement"
 msgid "Page"
 msgstr "Page"
 
-#: includes/class-settings.php:313
+#: includes/class-settings.php:328
 msgid "Consent log"
 msgstr "Journal des consentements"
 
 #. translators: %d: number of months.
-#: includes/class-settings.php:318
+#: includes/class-settings.php:333
 #, php-format
 msgid "Each visitor choice is recorded as proof of consent: a random identifier (the one in the visitor's cookie), the date, the configuration version, the choice for each purpose and the page address. No IP address, no browser data. Entries are deleted after %d months."
 msgstr "Chaque choix d’un visiteur est enregistré comme preuve du consentement : un identifiant aléatoire (celui du cookie du visiteur), la date, la version de la configuration, le choix pour chaque finalité et l’adresse de la page. Aucune adresse IP, aucune donnée du navigateur. Les entrées sont supprimées au bout de %d mois."
 
 #. translators: %s: number of entries.
-#: includes/class-settings.php:327
+#: includes/class-settings.php:342
 #, php-format
 msgid "%s entry in the log."
 msgid_plural "%s entries in the log."
 msgstr[0] "%s entrée dans le journal."
 msgstr[1] "%s entrées dans le journal."
 
-#: includes/class-settings.php:336
+#: includes/class-settings.php:351
 msgid "Export as CSV"
 msgstr "Exporter en CSV"
 
@@ -390,26 +390,42 @@ msgstr "Service"
 msgid "Cookies"
 msgstr "Cookies"
 
-#: includes/class-settings.php:210
+#: includes/class-settings.php:225
 msgid "New configuration version: the banner will show again for every visitor. Clear the page cache if the site uses one."
 msgstr "Nouvelle version de la configuration : le bandeau va réapparaître chez chaque visiteur. Videz le cache de pages si le site en utilise un."
 
-#: includes/class-settings.php:407
+#: includes/class-settings.php:435
 msgid "Ask all visitors for consent again"
 msgstr "Redemander le consentement à tous"
 
-#: includes/class-settings.php:130
+#: includes/class-settings.php:145
 msgid "Visitor consent"
 msgstr "Consentement des visiteurs"
 
-#: includes/class-settings.php:409
+#: includes/class-settings.php:437
 msgid "The banner shows again for every visitor. Changing the list of services does the same automatically. If the site uses a page cache, clear it afterwards."
 msgstr "Le bandeau réapparaît chez chaque visiteur. Changer la liste des services fait la même chose automatiquement. Si le site utilise un cache de pages, videz-le ensuite."
 
-#: includes/class-settings.php:297
+#: includes/class-settings.php:312
 msgid "A Google Tag Manager container is set, but no service is checked: the banner is not shown, so visitors can never give their consent. Check the services used on the site."
 msgstr "Un conteneur Google Tag Manager est renseigné, mais aucun service n’est coché : le bandeau ne s’affiche pas, les visiteurs ne peuvent donc jamais donner leur consentement. Cochez les services utilisés sur le site."
 
-#: includes/class-settings.php:299
+#: includes/class-settings.php:314
 msgid "Services are checked, but no Google Tag Manager container is set: the banner asks for consent, but nothing loads the tags. Enter the container ID."
 msgstr "Des services sont cochés, mais aucun conteneur Google Tag Manager n’est renseigné : le bandeau demande le consentement, mais rien ne charge les balises. Saisissez l’ID du conteneur."
+
+#: includes/class-settings.php:141
+msgid "Preview"
+msgstr "Aperçu"
+
+#: includes/class-settings.php:401
+msgid "Check at least one service and save: without a service, there is no banner to show."
+msgstr "Cochez au moins un service et enregistrez : sans service, il n’y a pas de bandeau à afficher."
+
+#: includes/class-settings.php:406
+msgid "View the banner"
+msgstr "Voir le bandeau"
+
+#: includes/class-settings.php:408
+msgid "Opens the homepage in a new tab with the banner shown, even if you have already made your choice. Save your changes first."
+msgstr "Ouvre l’accueil dans un nouvel onglet avec le bandeau affiché, même si vous avez déjà fait votre choix. Enregistrez d’abord vos modifications."

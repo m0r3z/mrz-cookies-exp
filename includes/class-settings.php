@@ -138,6 +138,7 @@ final class Settings {
 		add_settings_field( 'mrzco_gtm_id', __( 'Google Tag Manager container ID', 'mrz-cookies-exp' ), array( $this, 'field_gtm_id' ), self::PAGE, 'mrzco_tracking', array( 'label_for' => 'mrzco_gtm_id' ) );
 		add_settings_field( 'mrzco_services', __( 'Services used on the site', 'mrz-cookies-exp' ), array( $this, 'field_services' ), self::PAGE, 'mrzco_tracking' );
 		add_settings_field( 'mrzco_consent_mode', __( 'Consent Mode', 'mrz-cookies-exp' ), array( $this, 'field_consent_mode' ), self::PAGE, 'mrzco_tracking' );
+		add_settings_field( 'mrzco_preview', __( 'Preview', 'mrz-cookies-exp' ), array( $this, 'field_preview' ), self::PAGE, 'mrzco_banner' );
 		add_settings_field( 'mrzco_privacy_page', __( 'Privacy policy page', 'mrz-cookies-exp' ), array( $this, 'field_privacy_page' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_privacy_page' ) );
 		add_settings_field( 'mrzco_button_bg', __( 'Button background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg' ) );
 		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color' ) );
@@ -392,6 +393,19 @@ final class Settings {
 			</label>
 		</fieldset>
 		<p class="description"><?php esc_html_e( 'Pushed to the data layer as mrzco_mode. Use the matching variant of the Google Tag Manager container.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_preview() {
+		if ( ! Services::active_categories( self::get()['services'] ) ) {
+			echo '<p class="description">' . esc_html__( 'Check at least one service and save: without a service, there is no banner to show.', 'mrz-cookies-exp' ) . '</p>';
+			return;
+		}
+		?>
+		<p>
+			<a class="button" href="<?php echo esc_url( add_query_arg( 'mrzco-preview', '1', home_url( '/' ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View the banner', 'mrz-cookies-exp' ); ?></a>
+		</p>
+		<p class="description"><?php esc_html_e( 'Opens the homepage in a new tab with the banner shown, even if you have already made your choice. Save your changes first.', 'mrz-cookies-exp' ); ?></p>
 		<?php
 	}
 

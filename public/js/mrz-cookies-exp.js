@@ -8,6 +8,10 @@
 	var config = window.mrzcoConfig;
 	var CookieConsent = window.CookieConsent;
 
+	// Aperçu ouvert depuis les réglages : le bandeau s'affiche même si le
+	// choix est déjà fait, et les clics ne vont pas dans le journal.
+	var preview = /[?&]mrzco-preview(=|&|$)/.test( window.location.search );
+
 	if ( ! config || ! CookieConsent ) {
 		return;
 	}
@@ -55,7 +59,7 @@
 	function logChoice( state ) {
 		var cookie = CookieConsent.getCookie();
 
-		if ( ! config.logUrl || ! cookie.consentId || ! window.fetch ) {
+		if ( preview || ! config.logUrl || ! cookie.consentId || ! window.fetch ) {
 			return;
 		}
 
@@ -130,6 +134,10 @@
 		onFirstConsent: onChoice,
 		onChange: onChoice,
 	} );
+
+	if ( preview ) {
+		CookieConsent.show( true );
+	}
 
 	// API pour les autres scripts (MRZ Maps, templates GTM…).
 	window.mrzCookies = {
