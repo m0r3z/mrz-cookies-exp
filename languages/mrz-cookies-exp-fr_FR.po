@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MRZ Cookies Exp 0.1.0\n"
+"Project-Id-Version: MRZ Cookies Exp 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mrz-cookies-exp\n"
 "Last-Translator: Morez.co\n"
 "Language-Team: French\n"

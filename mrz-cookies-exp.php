@@ -3,7 +3,7 @@
  * Plugin Name:       MRZ Cookies Exp
  * Plugin URI:        https://github.com/m0r3z/mrz-cookies-exp
  * Description:       Lightweight cookie consent banner with Google Consent Mode v2 and Google Tag Manager.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Morez.co
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MRZCO_VERSION', '0.1.0' );
+define( 'MRZCO_VERSION', '1.0.0' );
 define( 'MRZCO_FILE', __FILE__ );
 define( 'MRZCO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MRZCO_URL', plugin_dir_url( __FILE__ ) );

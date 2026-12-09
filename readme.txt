@@ -4,7 +4,7 @@ Tags: cookies, consent, gdpr, consent mode, google tag manager
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,9 +14,7 @@ Lightweight cookie consent banner with Google Consent Mode v2 and Google Tag Man
 
 MRZ Cookies Exp shows a cookie consent banner and sends the Google Consent Mode v2 signals. It loads your Google Tag Manager container after the default consent state, so your tags can depend on the visitor's choice. The plugin itself never loads a tracker.
 
-The banner is built on the open source [cookieconsent](https://github.com/orestbida/cookieconsent) library (MIT).
-
-This plugin is under development.
+The banner is built on the open source [cookieconsent](https://github.com/orestbida/cookieconsent) library (MIT), version 3.3.0, shipped minified in `assets/vendor/cookieconsent/`. Its readable source is on GitHub.
 
 = Features =
 
@@ -58,5 +56,5 @@ Development happens publicly on GitHub: https://github.com/m0r3z/mrz-cookies-exp
 
 == Changelog ==
 
-= 0.1.0 =
-* Plugin skeleton.
+= 1.0.0 =
+* Initial release: consent banner, Google Consent Mode v2 (advanced mode by default), Google Tag Manager loading, tracker detection, proof of consent with CSV export, `[mrzco_cookies]` and `[mrzco_manage]` shortcodes.
