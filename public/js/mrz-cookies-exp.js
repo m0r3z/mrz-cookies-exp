@@ -103,6 +103,13 @@
 		categories[ name ] = settings;
 	} );
 
+	// Position choisie dans les réglages → mise en page de la librairie.
+	var layouts = {
+		'bottom-left': { layout: 'box', position: 'bottom left' },
+		center: { layout: 'box', position: 'middle center' },
+		bar: { layout: 'bar', position: 'bottom' },
+	};
+
 	var translations = {};
 	translations[ config.language ] = config.texts;
 
@@ -113,10 +120,12 @@
 			expiresAfterDays: 182,
 			sameSite: 'Lax',
 		},
+		// Fond assombri : la page reste inaccessible jusqu'au choix.
+		disablePageInteraction: !! config.overlay,
 		guiOptions: {
 			consentModal: {
-				layout: 'box',
-				position: 'bottom left',
+				layout: layouts[ config.position ] ? layouts[ config.position ].layout : 'box',
+				position: layouts[ config.position ] ? layouts[ config.position ].position : 'bottom left',
 				equalWeightButtons: true,
 				flipButtons: false,
 			},

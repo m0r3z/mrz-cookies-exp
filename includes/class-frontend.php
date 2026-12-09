@@ -274,6 +274,8 @@ JS;
 		return array(
 			'cookieName' => self::COOKIE,
 			'revision'   => (int) $settings['revision'],
+			'position'   => $settings['position'],
+			'overlay'    => (bool) $settings['overlay'],
 			'logUrl'     => esc_url_raw( rest_url( Consent_Log::REST_NAMESPACE . '/log' ) ),
 			'categories' => $config_categories,
 			'language'   => strtolower( substr( determine_locale(), 0, 2 ) ),
