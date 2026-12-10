@@ -174,3 +174,12 @@
 		white-space: nowrap;
 	}
 }
+
+/* Lien « En savoir + » : souligné, dans la graisse du texte. */
+#cc-main .cm__desc a {
+	font-weight: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	background: none;
+	white-space: nowrap;
+}

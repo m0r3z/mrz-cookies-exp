@@ -285,8 +285,9 @@ JS;
 			);
 		}
 
+		// Lien « En savoir + » vers la politique de confidentialité, à la suite du texte.
 		$privacy_url = Settings::privacy_url();
-		$footer      = $privacy_url ? '<a href="' . esc_url( $privacy_url ) . '">' . esc_html__( 'Privacy policy', 'mrz-cookies-exp' ) . '</a>' : '';
+		$learn_more  = $privacy_url ? ' <a href="' . esc_url( $privacy_url ) . '">' . esc_html__( 'Learn more', 'mrz-cookies-exp' ) . '</a>' : '';
 
 		return array(
 			'cookieName' => self::COOKIE,
@@ -299,12 +300,11 @@ JS;
 			'texts'      => array(
 				'consentModal'     => array(
 					'title'              => esc_html( $banner['title'] ),
-					'description'        => nl2br( esc_html( $banner['text'] ) ),
+					'description'        => nl2br( esc_html( $banner['text'] ) ) . $learn_more,
 					'acceptAllBtn'       => esc_html__( 'Accept all', 'mrz-cookies-exp' ),
 					'acceptNecessaryBtn' => esc_html__( 'Reject all', 'mrz-cookies-exp' ),
 					'showPreferencesBtn' => esc_html__( 'Customize', 'mrz-cookies-exp' ),
 					'closeIconLabel'     => esc_html__( 'Continue without accepting', 'mrz-cookies-exp' ),
-					'footer'             => $footer,
 				),
 				'preferencesModal' => array(
 					'title'              => esc_html__( 'Cookie preferences', 'mrz-cookies-exp' ),
