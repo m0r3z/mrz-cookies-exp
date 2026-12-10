@@ -71,13 +71,11 @@ final class Services {
 		return array(
 			'analytics' => array(
 				'title'       => __( 'Audience measurement', 'mrz-cookies-exp' ),
-				'purpose'     => _x( 'audience measurement', 'purpose inside a sentence', 'mrz-cookies-exp' ),
 				/* translators: %s: list of services, e.g. "Google Analytics 4". */
 				'description' => __( 'These cookies help us measure the audience of the site and improve it. Services: %s.', 'mrz-cookies-exp' ),
 			),
 			'ads'       => array(
 				'title'       => __( 'Advertising', 'mrz-cookies-exp' ),
-				'purpose'     => _x( 'advertising', 'purpose inside a sentence', 'mrz-cookies-exp' ),
 				/* translators: %s: list of services, e.g. "Google Ads and Meta Pixel". */
 				'description' => __( 'These cookies help us measure the performance of our ads and show you relevant ads on other sites. Services: %s.', 'mrz-cookies-exp' ),
 			),

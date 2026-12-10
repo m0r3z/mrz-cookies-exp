@@ -109,24 +109,9 @@ final class Settings {
 	 */
 	public static function banner_texts( $default = false ) {
 		$settings = self::get();
-		$labels   = Services::categories();
-		$purposes = array();
-
-		foreach ( array_keys( Services::active_categories( $settings['services'] ) ) as $category ) {
-			$purposes[] = $labels[ $category ]['purpose'];
-		}
-
-		// Les finalités suivent le texte d'accroche : la CNIL demande qu'elles
-		// figurent dès le premier écran.
-		$texts = array(
+		$texts    = array(
 			'title' => __( 'Cookies! 👋', 'mrz-cookies-exp' ),
-			'text'  => __( 'Hello, we use cookies on our website to give you the best experience.', 'mrz-cookies-exp' )
-				. "\n"
-				. sprintf(
-					/* translators: %s: list of purposes, e.g. "audience measurement and advertising". */
-					__( 'Purposes: %s.', 'mrz-cookies-exp' ),
-					wp_sprintf_l( '%l', $purposes )
-				),
+			'text'  => __( 'Hello, we use cookies on our website to give you the best experience.', 'mrz-cookies-exp' ),
 		);
 
 		if ( $default ) {
