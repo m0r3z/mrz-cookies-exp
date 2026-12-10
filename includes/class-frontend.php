@@ -290,14 +290,15 @@ JS;
 		$learn_more  = $privacy_url ? ' <a href="' . esc_url( $privacy_url ) . '">' . esc_html__( 'Learn more', 'mrz-cookies-exp' ) . '</a>' : '';
 
 		return array(
-			'cookieName' => self::COOKIE,
-			'revision'   => (int) $settings['revision'],
-			'position'   => $settings['position'],
-			'overlay'    => (bool) $settings['overlay'],
-			'logUrl'     => esc_url_raw( rest_url( Consent_Log::REST_NAMESPACE . '/log' ) ),
-			'categories' => $config_categories,
-			'language'   => strtolower( substr( determine_locale(), 0, 2 ) ),
-			'texts'      => array(
+			'cookieName'  => self::COOKIE,
+			'revision'    => (int) $settings['revision'],
+			'position'    => $settings['position'],
+			'overlay'     => (bool) $settings['overlay'],
+			'buttonOrder' => $settings['button_order'],
+			'logUrl'      => esc_url_raw( rest_url( Consent_Log::REST_NAMESPACE . '/log' ) ),
+			'categories'  => $config_categories,
+			'language'    => strtolower( substr( determine_locale(), 0, 2 ) ),
+			'texts'       => array(
 				'consentModal'     => array(
 					'title'              => esc_html( $banner['title'] ),
 					'description'        => nl2br( wp_kses( $banner['text'], Settings::allowed_html() ) ) . $learn_more,

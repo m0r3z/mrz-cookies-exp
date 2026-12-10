@@ -42,6 +42,7 @@ final class Settings {
 			'button_bg'    => '',
 			'button_color' => '',
 			'button_style' => 'outline',
+			'button_order' => 'accept-first',
 			'radius'       => 0,
 			'banner_title' => '',
 			'banner_text'  => '',
@@ -182,6 +183,19 @@ final class Settings {
 		);
 	}
 
+	/**
+	 * Ordres des boutons proposés dans les réglages.
+	 *
+	 * @return array Identifiant => libellé.
+	 */
+	public static function button_orders() {
+		return array(
+			'accept-first'    => __( 'Accept all, Reject all, Customize', 'mrz-cookies-exp' ),
+			'reject-first'    => __( 'Reject all, Accept all, Customize', 'mrz-cookies-exp' ),
+			'customize-first' => __( 'Customize, Reject all, Accept all', 'mrz-cookies-exp' ),
+		);
+	}
+
 	public function register() {
 		add_action( 'init', array( $this, 'register_polylang_strings' ) );
 		add_action( 'admin_init', array( $this, 'register_setting' ) );
@@ -241,6 +255,7 @@ final class Settings {
 		add_settings_field( 'mrzco_banner_bg', __( 'Banner background color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_bg', 'key' => 'banner_bg', 'description' => __( 'Empty: the background color of a block theme, otherwise white.', 'mrz-cookies-exp' ) ) );
 		add_settings_field( 'mrzco_banner_color', __( 'Banner text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_banner_color', 'key' => 'banner_color', 'description' => __( 'Empty: the text color of a block theme, otherwise dark gray.', 'mrz-cookies-exp' ) ) );
 		add_settings_field( 'mrzco_button_style', __( 'Button style', 'mrz-cookies-exp' ), array( $this, 'field_button_style' ), self::PAGE, 'mrzco_banner' );
+		add_settings_field( 'mrzco_button_order', __( 'Button order', 'mrz-cookies-exp' ), array( $this, 'field_button_order' ), self::PAGE, 'mrzco_banner' );
 		add_settings_field( 'mrzco_button_bg', __( 'Button color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_bg', 'key' => 'button_bg', 'description' => __( 'Background of filled buttons, outline and text of outlined buttons. Empty: the banner text color.', 'mrz-cookies-exp' ) ) );
 		add_settings_field( 'mrzco_button_color', __( 'Button text color', 'mrz-cookies-exp' ), array( $this, 'field_color' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_button_color', 'key' => 'button_color', 'description' => __( 'Text of filled buttons. Empty: the banner background color.', 'mrz-cookies-exp' ) ) );
 		add_settings_field( 'mrzco_radius', __( 'Corner radius', 'mrz-cookies-exp' ), array( $this, 'field_radius' ), self::PAGE, 'mrzco_banner', array( 'label_for' => 'mrzco_radius' ) );
@@ -282,6 +297,7 @@ final class Settings {
 		$clean['banner_text']  = isset( $input['banner_text'] ) ? trim( wp_kses( (string) $input['banner_text'], self::allowed_html() ) ) : '';
 
 		$clean['button_style'] = ( isset( $input['button_style'] ) && 'filled' === $input['button_style'] ) ? 'filled' : 'outline';
+		$clean['button_order'] = ( isset( $input['button_order'] ) && array_key_exists( $input['button_order'], self::button_orders() ) ) ? $input['button_order'] : 'accept-first';
 		$clean['radius']       = isset( $input['radius'] ) ? min( 100, absint( $input['radius'] ) ) : 0;
 
 		foreach ( array( 'banner_bg', 'banner_color', 'button_bg', 'button_color', 'overlay_color' ) as $key ) {
@@ -606,6 +622,22 @@ final class Settings {
 			</label>
 		</fieldset>
 		<p class="description"><?php esc_html_e( 'The three buttons always share the same style.', 'mrz-cookies-exp' ); ?></p>
+		<?php
+	}
+
+	public function field_button_order() {
+		$value = self::get()['button_order'];
+		?>
+		<fieldset>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Button order', 'mrz-cookies-exp' ); ?></legend>
+			<?php foreach ( self::button_orders() as $order => $label ) : ?>
+				<label>
+					<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[button_order]" value="<?php echo esc_attr( $order ); ?>" <?php checked( $order, $value ); ?> />
+					<?php echo esc_html( $label ); ?>
+				</label><br />
+			<?php endforeach; ?>
+		</fieldset>
+		<p class="description"><?php esc_html_e( 'Also applies to the preferences window, where Save my choices takes the place of Customize.', 'mrz-cookies-exp' ); ?></p>
 		<?php
 	}
 

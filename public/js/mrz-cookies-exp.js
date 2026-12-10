@@ -111,6 +111,26 @@
 		compact: { layout: 'bar inline', position: 'bottom' },
 	};
 
+	// Ordre des boutons : ils sont déplacés dans la page dès que la fenêtre est
+	// prête, pour que l'ordre au clavier suive toujours l'ordre affiché.
+	// « Personnaliser » (ou « Enregistrer mes choix ») est dans un groupe à part.
+	function orderButtons( event ) {
+		var modal = event.modal;
+		var accept = modal && modal.querySelector( '[data-role="all"]' );
+		var reject = modal && modal.querySelector( '[data-role="necessary"]' );
+		var other = modal && modal.querySelector( '[data-role="show"], [data-role="save"]' );
+
+		if ( ! accept || ! reject || reject.parentNode !== accept.parentNode ) {
+			return;
+		}
+
+		accept.parentNode.insertBefore( reject, accept );
+
+		if ( 'customize-first' === config.buttonOrder && other && other.parentNode !== accept.parentNode ) {
+			accept.parentNode.parentNode.insertBefore( other.parentNode, accept.parentNode );
+		}
+	}
+
 	var translations = {};
 	translations[ config.language ] = config.texts;
 
@@ -143,6 +163,7 @@
 		},
 		onFirstConsent: onChoice,
 		onChange: onChoice,
+		onModalReady: 'accept-first' === config.buttonOrder ? undefined : orderButtons,
 	} ).then( function () {
 		// run() est asynchrone : afficher l'aperçu une fois la librairie prête.
 		if ( preview ) {
