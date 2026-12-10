@@ -128,6 +128,27 @@ final class Settings {
 	}
 
 	/**
+	 * Balises autorisées dans le texte du bandeau : liens et mise en forme simple.
+	 *
+	 * @return array Balises et attributs pour wp_kses().
+	 */
+	public static function allowed_html() {
+		return array(
+			'a'      => array(
+				'href'   => true,
+				'title'  => true,
+				'target' => true,
+				'rel'    => true,
+			),
+			'strong' => array(),
+			'b'      => array(),
+			'em'     => array(),
+			'i'      => array(),
+			'br'     => array(),
+		);
+	}
+
+	/**
 	 * Polylang : les textes saisis apparaissent dans Langues > Traductions
 	 * des chaînes, pour être traduits dans chaque langue.
 	 */
@@ -258,7 +279,7 @@ final class Settings {
 		$clean['blur']     = ! empty( $input['blur'] );
 
 		$clean['banner_title'] = isset( $input['banner_title'] ) ? sanitize_text_field( $input['banner_title'] ) : '';
-		$clean['banner_text']  = isset( $input['banner_text'] ) ? sanitize_textarea_field( $input['banner_text'] ) : '';
+		$clean['banner_text']  = isset( $input['banner_text'] ) ? trim( wp_kses( (string) $input['banner_text'], self::allowed_html() ) ) : '';
 
 		$clean['button_style'] = ( isset( $input['button_style'] ) && 'filled' === $input['button_style'] ) ? 'filled' : 'outline';
 		$clean['radius']       = isset( $input['radius'] ) ? min( 100, absint( $input['radius'] ) ) : 0;
@@ -536,6 +557,8 @@ final class Settings {
 		<p class="description">
 			<?php
 			esc_html_e( 'Leave empty to keep the default text, translated in the language of the site.', 'mrz-cookies-exp' );
+			echo ' ';
+			esc_html_e( 'HTML allowed: links and simple formatting, for example <a href="/cookies/">our cookie policy</a>, <strong>, <em>.', 'mrz-cookies-exp' );
 			if ( function_exists( 'pll_register_string' ) ) {
 				echo ' ';
 				esc_html_e( 'With Polylang, translate your texts in Languages > Translations.', 'mrz-cookies-exp' );

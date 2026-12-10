@@ -300,7 +300,7 @@ JS;
 			'texts'      => array(
 				'consentModal'     => array(
 					'title'              => esc_html( $banner['title'] ),
-					'description'        => nl2br( esc_html( $banner['text'] ) ) . $learn_more,
+					'description'        => nl2br( wp_kses( $banner['text'], Settings::allowed_html() ) ) . $learn_more,
 					'acceptAllBtn'       => esc_html__( 'Accept all', 'mrz-cookies-exp' ),
 					'acceptNecessaryBtn' => esc_html__( 'Reject all', 'mrz-cookies-exp' ),
 					'showPreferencesBtn' => esc_html__( 'Customize', 'mrz-cookies-exp' ),
