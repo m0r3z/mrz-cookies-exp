@@ -5,6 +5,9 @@
  * Ni IP, ni user agent : un identifiant aléatoire (celui du cookie), la date,
  * la version de la configuration, le choix par catégorie et l'adresse de la
  * page sans paramètres. Conservé 12 mois, puis purgé chaque jour.
+ *
+ * Le choix enregistré est lu dans le cookie de consentement du visiteur,
+ * envoyé avec la requête : la route n'accepte rien sans ce cookie.
  */
 
 namespace Mrzco;
@@ -68,7 +71,12 @@ final class Consent_Log {
 			) {$charset};"
 		);
 
-		update_option( self::DB_OPTION, self::DB_VERSION );
+		// Version enregistrée seulement si la table existe : en cas d'échec,
+		// l'installation est retentée au chargement suivant.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- vérification ponctuelle de la table propre au plugin.
+		if ( $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) ) {
+			update_option( self::DB_OPTION, self::DB_VERSION );
+		}
 
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
@@ -86,8 +94,9 @@ final class Consent_Log {
 	}
 
 	/**
-	 * Route publique : les pages sont en cache, un nonce y serait périmé.
-	 * D'où la validation stricte et la limite de débit.
+	 * Route sans compte utilisateur (les visiteurs sont anonymes et les pages
+	 * en cache, un nonce y serait périmé) : elle exige le cookie de
+	 * consentement du visiteur, valide, et limite le débit.
 	 */
 	public function register_route() {
 		register_rest_route(
@@ -96,27 +105,9 @@ final class Consent_Log {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'handle_log' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( __CLASS__, 'check_consent_cookie' ),
 				'args'                => array(
-					'consent_id' => array(
-						'type'              => 'string',
-						'required'          => true,
-						'validate_callback' => array( __CLASS__, 'is_uuid' ),
-					),
-					'revision'   => array(
-						'type'     => 'integer',
-						'required' => true,
-						'minimum'  => 1,
-					),
-					'analytics'  => array(
-						'type'     => 'boolean',
-						'required' => true,
-					),
-					'ads'        => array(
-						'type'     => 'boolean',
-						'required' => true,
-					),
-					'url'        => array(
+					'url' => array(
 						'type'              => 'string',
 						'required'          => true,
 						'validate_callback' => array( __CLASS__, 'is_site_url' ),
@@ -124,6 +115,47 @@ final class Consent_Log {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Cookie de consentement du visiteur (posé par la librairie : JSON encodé
+	 * pour l'URL, que PHP décode déjà), validé champ par champ.
+	 *
+	 * @return array|null consent_id, revision, analytics, ads ; null si absent ou invalide.
+	 */
+	public static function read_consent_cookie() {
+		if ( empty( $_COOKIE[ Frontend::COOKIE ] ) || ! is_string( $_COOKIE[ Frontend::COOKIE ] ) ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON décodé puis validé champ par champ ci-dessous.
+		$data = json_decode( wp_unslash( $_COOKIE[ Frontend::COOKIE ] ), true );
+
+		if ( ! is_array( $data ) || ! isset( $data['consentId'], $data['revision'], $data['categories'] ) || ! self::is_uuid( $data['consentId'] ) || ! is_array( $data['categories'] ) || (int) $data['revision'] < 1 ) {
+			return null;
+		}
+
+		$categories = array_map( 'sanitize_key', array_filter( $data['categories'], 'is_string' ) );
+
+		return array(
+			'consent_id' => strtolower( $data['consentId'] ),
+			'revision'   => (int) $data['revision'],
+			'analytics'  => in_array( 'analytics', $categories, true ),
+			'ads'        => in_array( 'ads', $categories, true ),
+		);
+	}
+
+	/**
+	 * Autorisation de la route : un cookie de consentement valide.
+	 *
+	 * @return true|\WP_Error
+	 */
+	public static function check_consent_cookie() {
+		if ( null === self::read_consent_cookie() ) {
+			return new \WP_Error( 'mrzco_no_consent', 'A valid consent cookie is required.', array( 'status' => 403 ) );
+		}
+
+		return true;
 	}
 
 	/**
@@ -165,6 +197,8 @@ final class Consent_Log {
 
 		set_transient( self::RATE_TRANSIENT, $count + 1, MINUTE_IN_SECONDS );
 
+		$consent = self::read_consent_cookie();
+
 		// Adresse sans paramètres ni ancre : ils peuvent contenir des données personnelles.
 		$parts = wp_parse_url( $request['url'] );
 		$url   = $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['path'] ) ? $parts['path'] : '/' );
@@ -173,11 +207,11 @@ final class Consent_Log {
 		$inserted = $wpdb->insert(
 			self::table(),
 			array(
-				'consent_id' => strtolower( $request['consent_id'] ),
+				'consent_id' => $consent['consent_id'],
 				'created_at' => current_time( 'mysql', true ),
-				'revision'   => (int) $request['revision'],
-				'analytics'  => $request['analytics'] ? 1 : 0,
-				'ads'        => $request['ads'] ? 1 : 0,
+				'revision'   => $consent['revision'],
+				'analytics'  => $consent['analytics'] ? 1 : 0,
+				'ads'        => $consent['ads'] ? 1 : 0,
 				'url'        => substr( esc_url_raw( $url ), 0, 255 ),
 			),
 			array( '%s', '%s', '%d', '%d', '%d', '%s' )

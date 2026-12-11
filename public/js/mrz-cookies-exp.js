@@ -52,27 +52,22 @@
 
 		document.dispatchEvent( new CustomEvent( 'mrzco:change', { detail: state } ) );
 
-		logChoice( state );
+		logChoice();
 	}
 
-	// Preuve du consentement : envoyée même si la page se recharge (keepalive).
-	function logChoice( state ) {
-		var cookie = CookieConsent.getCookie();
-
-		if ( preview || ! config.logUrl || ! cookie.consentId || ! window.fetch ) {
+	// Preuve du consentement : le serveur lit le choix dans le cookie de
+	// consentement, envoyé avec la requête. Envoyée même si la page se recharge.
+	function logChoice() {
+		if ( preview || ! config.logUrl || ! CookieConsent.getCookie().consentId || ! window.fetch ) {
 			return;
 		}
 
 		window.fetch( config.logUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			credentials: 'omit',
+			credentials: 'same-origin',
 			keepalive: true,
 			body: JSON.stringify( {
-				consent_id: cookie.consentId,
-				revision: cookie.revision,
-				analytics: state.analytics,
-				ads: state.ads,
 				url: window.location.origin + window.location.pathname,
 			} ),
 		} ).catch( function () {} );
