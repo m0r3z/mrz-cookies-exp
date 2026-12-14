@@ -7,7 +7,7 @@
  * page sans paramètres. Conservé 12 mois, puis purgé chaque jour.
  *
  * Le choix enregistré est lu dans le cookie de consentement du visiteur,
- * envoyé avec la requête : la route n'accepte rien sans ce cookie.
+ * envoyé avec la requête : la route n'enregistre rien sans ce cookie.
  */
 
 namespace Mrzco;
@@ -94,9 +94,11 @@ final class Consent_Log {
 	}
 
 	/**
-	 * Route sans compte utilisateur (les visiteurs sont anonymes et les pages
-	 * en cache, un nonce y serait périmé) : elle exige le cookie de
-	 * consentement du visiteur, valide, et limite le débit.
+	 * Route publique par conception : elle reçoit le choix de visiteurs
+	 * anonymes, sur des pages en cache où un nonce serait périmé. Comme tout
+	 * journal de consentement, elle enregistre ce que déclare le navigateur.
+	 * Les contrôles sont dans handle_log() : cookie de consentement valide,
+	 * adresse du site, limite de débit ; aucune donnée personnelle stockée.
 	 */
 	public function register_route() {
 		register_rest_route(
@@ -105,7 +107,7 @@ final class Consent_Log {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'handle_log' ),
-				'permission_callback' => array( __CLASS__, 'check_consent_cookie' ),
+				'permission_callback' => '__return_true',
 				'args'                => array(
 					'url' => array(
 						'type'              => 'string',
@@ -146,19 +148,6 @@ final class Consent_Log {
 	}
 
 	/**
-	 * Autorisation de la route : un cookie de consentement valide.
-	 *
-	 * @return true|\WP_Error
-	 */
-	public static function check_consent_cookie() {
-		if ( null === self::read_consent_cookie() ) {
-			return new \WP_Error( 'mrzco_no_consent', 'A valid consent cookie is required.', array( 'status' => 403 ) );
-		}
-
-		return true;
-	}
-
-	/**
 	 * @param mixed $value Valeur reçue.
 	 * @return bool
 	 */
@@ -195,9 +184,13 @@ final class Consent_Log {
 			return new \WP_Error( 'mrzco_rate_limited', 'Too many requests.', array( 'status' => 429 ) );
 		}
 
-		set_transient( self::RATE_TRANSIENT, $count + 1, MINUTE_IN_SECONDS );
-
 		$consent = self::read_consent_cookie();
+
+		if ( null === $consent ) {
+			return new \WP_Error( 'mrzco_no_consent', 'A valid consent cookie is required.', array( 'status' => 400 ) );
+		}
+
+		set_transient( self::RATE_TRANSIENT, $count + 1, MINUTE_IN_SECONDS );
 
 		// Adresse sans paramètres ni ancre : ils peuvent contenir des données personnelles.
 		$parts = wp_parse_url( $request['url'] );
