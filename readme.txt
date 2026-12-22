@@ -4,7 +4,7 @@ Tags: cookies, consent, gdpr, consent mode, google tag manager
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -60,6 +60,9 @@ Development happens publicly on GitHub: https://github.com/m0r3z/mrz-cookies-exp
 5. If the site uses a page cache, clear it after each change of settings.
 
 == Changelog ==
+
+= 1.1.0 =
+* New button style: "Accept all" highlighted (filled), with the other two buttons outlined. The outlined style remains the default.
 
 = 1.0.0 =
 * Initial release: consent banner with editable texts and three layouts, Google Consent Mode v2 (advanced mode by default), Google Tag Manager loading, tracker detection, proof of consent with CSV export, `[mrzco_cookies]` and `[mrzco_manage]` shortcodes.
