@@ -2,7 +2,8 @@
  * MRZ Cookies Exp : habillage épuré de la librairie cookieconsent.
  *
  * Fond uni, sans ombre, police du thème. Les trois boutons (tout accepter,
- * tout refuser, personnaliser) sont toujours identiques.
+ * tout refuser, personnaliser) sont identiques, sauf avec le style « Tout
+ * accepter mis en valeur », où ce bouton est plein et les autres en contour.
  *
  * Variables réglables (réglages du plugin, ou CSS du thème) :
  * --mrzco-banner-bg, --mrzco-banner-color : fond et texte du bandeau ;

@@ -196,6 +196,19 @@ final class Settings {
 		);
 	}
 
+	/**
+	 * Styles de boutons proposés.
+	 *
+	 * @return array Identifiant => libellé.
+	 */
+	public static function button_styles() {
+		return array(
+			'outline'   => __( 'Outlined', 'mrz-cookies-exp' ),
+			'filled'    => __( 'Filled', 'mrz-cookies-exp' ),
+			'highlight' => __( 'Accept all highlighted', 'mrz-cookies-exp' ),
+		);
+	}
+
 	public function register() {
 		add_action( 'init', array( $this, 'register_polylang_strings' ) );
 		add_action( 'admin_init', array( $this, 'register_setting' ) );
@@ -296,7 +309,7 @@ final class Settings {
 		$clean['banner_title'] = isset( $input['banner_title'] ) ? sanitize_text_field( $input['banner_title'] ) : '';
 		$clean['banner_text']  = isset( $input['banner_text'] ) ? trim( wp_kses( (string) $input['banner_text'], self::allowed_html() ) ) : '';
 
-		$clean['button_style'] = ( isset( $input['button_style'] ) && 'filled' === $input['button_style'] ) ? 'filled' : 'outline';
+		$clean['button_style'] = ( isset( $input['button_style'] ) && array_key_exists( $input['button_style'], self::button_styles() ) ) ? $input['button_style'] : 'outline';
 		$clean['button_order'] = ( isset( $input['button_order'] ) && array_key_exists( $input['button_order'], self::button_orders() ) ) ? $input['button_order'] : 'accept-first';
 		$clean['radius']       = isset( $input['radius'] ) ? min( 100, absint( $input['radius'] ) ) : 0;
 
@@ -612,16 +625,14 @@ final class Settings {
 		?>
 		<fieldset>
 			<legend class="screen-reader-text"><?php esc_html_e( 'Button style', 'mrz-cookies-exp' ); ?></legend>
-			<label>
-				<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[button_style]" value="outline" <?php checked( 'outline', $value ); ?> />
-				<?php esc_html_e( 'Outlined', 'mrz-cookies-exp' ); ?>
-			</label><br />
-			<label>
-				<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[button_style]" value="filled" <?php checked( 'filled', $value ); ?> />
-				<?php esc_html_e( 'Filled', 'mrz-cookies-exp' ); ?>
-			</label>
+			<?php foreach ( self::button_styles() as $style => $label ) : ?>
+				<label>
+					<input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[button_style]" value="<?php echo esc_attr( $style ); ?>" <?php checked( $style, $value ); ?> />
+					<?php echo esc_html( $label ); ?>
+				</label><br />
+			<?php endforeach; ?>
 		</fieldset>
-		<p class="description"><?php esc_html_e( 'The three buttons always share the same style.', 'mrz-cookies-exp' ); ?></p>
+		<p class="description"><?php esc_html_e( 'With Accept all highlighted, the other two buttons stay outlined. The French authority (CNIL) recommends giving Reject all the same prominence as Accept all.', 'mrz-cookies-exp' ); ?></p>
 		<?php
 	}
 

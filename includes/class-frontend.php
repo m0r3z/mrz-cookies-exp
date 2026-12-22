@@ -223,6 +223,10 @@ JS;
 		// Boutons pleins : posé sur #cc-main, où --mrzco-accent est défini.
 		if ( 'filled' === $settings['button_style'] ) {
 			wp_add_inline_style( 'mrz-cookies-exp', '#cc-main{--mrzco-button-fill:var(--mrzco-accent);--mrzco-button-text:var(--mrzco-on-accent)}' );
+		} elseif ( 'highlight' === $settings['button_style'] ) {
+			// « Tout accepter » plein, les autres en contour : les variables de la
+			// librairie sont posées sur le bouton lui-même, survol compris.
+			wp_add_inline_style( 'mrz-cookies-exp', '#cc-main [data-role="all"]{--cc-btn-primary-bg:var(--mrzco-accent);--cc-btn-primary-color:var(--mrzco-on-accent);--cc-btn-primary-hover-bg:var(--mrzco-accent);--cc-btn-primary-hover-color:var(--mrzco-on-accent)}' );
 		}
 		if ( $colors ) {
 			wp_add_inline_style( 'mrz-cookies-exp', ':root{' . implode( ';', $colors ) . '}' );
